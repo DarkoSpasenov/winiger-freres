@@ -206,13 +206,29 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     </div>
     <p class="sr-only">Marques réparées régulièrement à l'atelier : {prestigeBrands.join(', ')}.</p>
     <div class="wrap hp-duo">
-      <a href="/prestige-collection/#restauration" class="hp-duo__a" data-rv data-cursor="Voir">
-        <Pic name="resto-alpine-tolerie" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="35% 50%" />
-        <span class="hp-duo__meta"><b>01</b><span class="display">Restauration</span><span class="arrow-btn" set:html={arrow}></span></span>
+      <a href="/prestige-collection/#restauration" class="hp-post" data-rv data-cursor="Voir">
+        <span class="hp-post__n" aria-hidden="true">01</span>
+        <div class="hp-post__ph">
+          <Pic name="resto-alpine-tolerie" sizes="(min-width: 901px) 46vw, 100vw" alt="" mask={false} position="35% 50%" />
+          <span class="hp-post__txt">
+            <span class="hp-post__tag">Collection</span>
+            <span class="display hp-post__t">Restauration</span>
+            <span class="hp-post__d">Rendre leur éclat aux voitures anciennes, dans les règles de l'art.</span>
+          </span>
+          <span class="arrow-btn hp-post__go" set:html={arrow}></span>
+        </div>
       </a>
-      <a href="/prestige-collection/#competition" class="hp-duo__a hp-duo__a--low" data-cursor="Voir" data-rv style="--d:2">
-        <Pic name="course-gt4" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="60% 50%" />
-        <span class="hp-duo__meta"><b>02</b><span class="display">Compétition</span><span class="arrow-btn" set:html={arrow}></span></span>
+      <a href="/prestige-collection/#competition" class="hp-post hp-post--low" data-cursor="Voir" data-rv style="--d:2">
+        <span class="hp-post__n" aria-hidden="true">02</span>
+        <div class="hp-post__ph">
+          <Pic name="course-gt4" sizes="(min-width: 901px) 46vw, 100vw" alt="" mask={false} position="62% 50%" />
+          <span class="hp-post__txt">
+            <span class="hp-post__tag">Sport auto</span>
+            <span class="display hp-post__t">Compétition</span>
+            <span class="hp-post__d">La course fait partie de l'atelier depuis ses débuts.</span>
+          </span>
+          <span class="arrow-btn hp-post__go" set:html={arrow}></span>
+        </div>
       </a>
     </div>
     <a href="/prestige-collection/#tesla" class="wrap hp-tesla">
@@ -465,14 +481,21 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-prest__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28,30,32,1) 0%, rgba(28,30,32,.35) 45%, rgba(28,30,32,.1) 100%); }
   .hp-prest__in { position: relative; z-index: 2; padding-bottom: clamp(40px, 6vw, 90px); max-width: none; }
   .hp-prest__title { font-size: clamp(2.2rem, 6.4vw, 7.4rem); margin: 0; max-width: 12ch; }
-  .hp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding-block: clamp(64px, 8vw, 130px) clamp(40px, 5vw, 80px); align-items: start; }
-  .hp-duo__a { display: block; color: var(--cream); text-decoration: none; }
-  .hp-duo__a--low { margin-top: clamp(0px, 9vw, 160px); }
-  .hp-duo__a .pic img { transition: transform 1.2s var(--ease); }
-  .hp-duo__a:hover .pic img { transform: scale(1.06); }
-  .hp-duo__meta { display: flex; align-items: center; gap: 18px; padding-top: 18px; }
-  .hp-duo__meta b { color: var(--red-hi); font-size: .88rem; letter-spacing: 0; }
-  .hp-duo__meta .display { font-size: clamp(1.4rem, 2.4vw, 2.5rem); flex: 1; }
+  .hp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding-block: clamp(80px, 9vw, 150px) clamp(40px, 5vw, 80px); align-items: start; }
+  .hp-post { position: relative; display: block; color: var(--cream); text-decoration: none; }
+  .hp-post--low { margin-top: clamp(0px, 10vw, 180px); }
+  .hp-post__n { position: absolute; z-index: 2; top: -.52em; left: -.06em; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(5rem, 11vw, 11rem); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--red-hi); pointer-events: none; }
+  .hp-post__ph { position: relative; aspect-ratio: 4/5; border-radius: var(--r-lg); overflow: hidden; background: var(--coal-2); }
+  .hp-post__ph .pic { position: absolute !important; inset: 0; border-radius: 0; }
+  .hp-post__ph .pic img { height: 100%; transition: transform 1.4s var(--ease); }
+  .hp-post:hover .pic img { transform: scale(1.06); }
+  .hp-post__ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(16,17,19,.92) 0%, rgba(16,17,19,.5) 34%, rgba(16,17,19,0) 60%); pointer-events: none; }
+  .hp-post__tag { align-self: flex-start; padding: 7px 13px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: .8rem; }
+  .hp-post__txt { position: absolute; z-index: 2; left: clamp(18px, 2.4vw, 34px); right: clamp(18px, 2.4vw, 34px); bottom: clamp(18px, 2.4vw, 34px); display: flex; flex-direction: column; gap: 10px; }
+  .hp-post__t { font-size: clamp(2rem, 3.5vw, 4rem); line-height: .9; hyphens: manual; }
+  .hp-post__d { color: rgba(242,239,233,.8); font-size: clamp(.92rem, 1.05vw, 1.02rem); line-height: 1.45; max-width: 32ch; }
+  .hp-post__go { position: absolute; z-index: 2; right: clamp(18px, 2.4vw, 34px); top: clamp(18px, 2.4vw, 34px); width: 52px; height: 52px; opacity: 1; background: var(--cream); border-color: var(--cream); color: var(--ink); }
+  .hp-post:hover .hp-post__go { background: var(--red); border-color: var(--red); color: #fff; transform: rotate(45deg); }
   .hp-duo__a:hover .arrow-btn, .hp-tesla:hover .arrow-btn { background: var(--red); border-color: var(--red); opacity: 1; transform: rotate(45deg); }
   .hp-tesla { display: block; text-decoration: none; color: var(--cream); padding-bottom: clamp(80px, 11vw, 180px); max-width: var(--max); }
   .hp-tesla__in { display: grid; grid-template-columns: 1fr 1fr; background: var(--coal-2); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-d); }
@@ -486,8 +509,12 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-tesla .link { align-self: flex-start; margin-top: 8px; }
   @media (max-width: 900px) {
     .hp-prest__hero { min-height: 72svh; }
-    .hp-duo { grid-template-columns: 1fr; padding-top: 56px; }
-    .hp-duo__a--low { margin-top: 12px; }
+    .hp-duo { grid-template-columns: 1fr; padding-top: 72px; gap: 64px; }
+    .hp-post--low { margin-top: 0; }
+    .hp-post__n { font-size: 5.4rem; }
+    .hp-post__ph { aspect-ratio: 4/5; }
+    .hp-post__t { font-size: 8.4vw; }
+    .hp-post__go { width: 46px; height: 46px; }
     .hp-tesla__in { grid-template-columns: 1fr; }
     .hp-tesla__img { min-height: 0; aspect-ratio: 16/10; }
   }
