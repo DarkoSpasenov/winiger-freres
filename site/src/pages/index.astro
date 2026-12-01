@@ -45,7 +45,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <div class="hp-hero__stick">
       <div class="wrap hp-hero__top">
         <div class="hp-hero__meta" data-rv>
-          <p class="lbl"><b>01</b> Carrosserie de Grolley · depuis {company.founded}</p>
+          <p class="lbl">Carrosserie à Grolley depuis {company.founded}</p>
           <p class="lbl hp-coord">46°50′ N · 7°04′ E</p>
         </div>
         <h1 id="hp-title" class="display hp-hero__title" data-split>
@@ -55,7 +55,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
             <path class="hcar__l" pathLength="1" d="M318 220 C400 164 492 141 598 139 C680 138 736 157 786 193 Z M150 262 C400 248 800 244 1088 262" />
             <circle class="hcar__l" pathLength="1" cx="300" cy="330" r="66" /><circle class="hcar__l" pathLength="1" cx="930" cy="330" r="66" />
             <path class="hcar__g" pathLength="1" d="M0 398 H1200" />
-          </svg><span class="hp-side__t"><b>Fig. 00</b> Toutes marques · prestige · collection</span></span><em>pour</em> passion</span>
+          </svg></span><em>pour</em> passion</span>
         </h1>
       </div>
       <a class="badge" href="#entreprise" aria-label="Descendre vers l'entreprise">
@@ -109,8 +109,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
         <span class="hp-about__stamp" aria-hidden="true">Depuis<b>2004</b></span>
       </div>
       <div class="hp-about__text">
-        <p class="lbl" data-rv><b>02</b> L'entreprise</p>
-        <h2 id="hp-about-title" class="display h2" data-split>Deux frères, <em>une</em> passion</h2>
+        <p class="lbl" data-rv>L'entreprise</p>
+        <h2 id="hp-about-title" class="display h2" data-split>Richard et <em>Fabrice</em> Winiger</h2>
         <p class="hp-about__p" data-rv>Fondée en {company.founded} par <strong>Richard</strong> et <strong>Fabrice Winiger</strong>, la Carrosserie de Grolley répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
         <ul class="chips" data-rv>
           <li>TESLA Approved Body Shop</li>
@@ -125,7 +125,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   <!-- ========== MANIFESTE ========== -->
   <section class="bg-ink hp-mani" data-scrub aria-label="Notre exigence">
     <div class="wrap">
-      <p class="display hp-mani__text" data-words>De la citadine à la <em>Ferrari</em>, de la <em>Tesla</em> à la 911 de collection : une seule exigence, la <em>précision</em>.</p>
+      <p class="display hp-mani__text" data-words>Une citadine, une <em>Ferrari</em>, une <em>Tesla</em> ou une vieille 911 : à l'atelier, elles passent toutes par les mêmes mains.</p>
       <CarDrawing />
     </div>
   </section>
@@ -135,7 +135,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <div class="hp-reel__stick">
       <div class="wrap hp-reel__head">
         <h2 id="hp-reel-title" class="display hp-reel__title">À l'atelier</h2>
-        <p class="lbl"><b>{String(reel.length).padStart(2, '0')}</b> photos de l'entreprise</p>
+        <p class="lbl">Photos prises chez nous</p>
       </div>
       <div class="hp-reel__track" data-htrack>
         {reel.map((r, i) => (
@@ -158,7 +158,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <span class="bignum" aria-hidden="true">03</span>
     <div class="wrap">
       <div class="hp-serv__head">
-        <p class="lbl" data-rv><b>03</b> Carrosserie &amp; services</p>
+        <p class="lbl" data-rv>Carrosserie &amp; services</p>
         <h2 id="hp-serv-title" class="display hp-serv__title" data-split>Prestations<sup>({String(services.length).padStart(2, '0')})</sup></h2>
         <p class="hp-serv__intro" data-rv>Toutes marques, tous travaux. Devis gratuits, voitures de remplacement et accompagnement dans la gestion des sinistres.</p>
       </div>
@@ -203,7 +203,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
       <Pic name="ferrari-6215" class="hp-prest__bg" sizes="100vw" mask={false} position="50% 55%" />
       <div class="hp-prest__shade" aria-hidden="true"></div>
       <div class="wrap hp-prest__in">
-        <p class="lbl" data-rv><b>04</b> Prestige &amp; collection</p>
+        <p class="lbl" data-rv>Prestige &amp; collection</p>
         <h2 id="hp-prest-title" class="display hp-prest__title" data-split>Sport, prestige <em>&amp; collection</em></h2>
       </div>
     </div>
@@ -227,7 +227,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
       <div class="hp-tesla__in">
         <Pic name="tesla-model-y" class="hp-tesla__img" sizes="(min-width: 901px) 50vw, 100vw" alt="" position="30% 60%" />
         <div class="hp-tesla__txt">
-          <p class="lbl"><b>03</b> Agrément constructeur</p>
+          <p class="lbl">Agrément constructeur</p>
           <p class="display hp-tesla__t" data-split>TESLA Approved <em>Body Shop</em></p>
           <p class="hp-tesla__since">Membre du réseau depuis mai 2021</p>
           <span class="link">La compétence Tesla</span>
@@ -241,8 +241,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <span class="bignum" aria-hidden="true">05</span>
     <div class="wrap hp-stor__grid">
       <div class="hp-stor__text">
-        <p class="lbl" data-rv><b>05</b> Gardiennage</p>
-        <h2 id="hp-stor-title" class="display h2" data-split>Au chaud, <em>à l'abri</em></h2>
+        <p class="lbl" data-rv>Gardiennage</p>
+        <h2 id="hp-stor-title" class="display h2" data-split>Gardiennage <em>au sous-sol</em></h2>
         <p class="hp-stor__p" data-rv>{storage.intro} {storage.duration}.</p>
         <dl class="hp-figs">
           <div data-rv><dt>Sous-sol chauffé</dt><dd class="display">−<span data-count-to="1">0</span></dd><span>avec ascenseur</span></div>
@@ -267,7 +267,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
         <Pic name="tunnel-porsche" class="hp-wash__small" ratio="3/4" sizes="(min-width: 901px) 18vw, 40vw" position="50% 55%" />
       </div>
       <div class="hp-wash__text">
-        <p class="lbl" data-rv><b>06</b> Station de lavage</p>
+        <p class="lbl" data-rv>Lavage</p>
         <h2 id="hp-wash-title" class="display h2" data-split>Station de <em>lavage</em></h2>
         <p class="hp-wash__p" data-rv>{wash.type}. {wash.promise} Et une piste de lavage haute pression sous l'auvent rouge.</p>
         <dl class="spec" data-rv>
@@ -286,7 +286,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <span class="bignum" aria-hidden="true">07</span>
     <div class="wrap hp-contact__grid">
       <div>
-        <p class="lbl" data-rv><b>07</b> Contact</p>
+        <p class="lbl" data-rv>Contact</p>
         <h2 id="hp-contact-title" class="display h2" data-split>Route de l'Industrie-<em>Ouest 11</em></h2>
         <p class="hp-contact__addr" data-rv>{company.zip} {company.city} · canton de Fribourg<br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
         <p class="hp-contact__phone" data-rv><a href={`tel:${company.phoneHref}`} class="display">{company.phone}</a></p>
@@ -296,7 +296,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
         </div>
       </div>
       <div class="hp-contact__hours" data-rv>
-        <p class="lbl"><b>—</b> Horaires</p>
+        <p class="lbl">Horaires</p>
         <Hours />
       </div>
     </div>
@@ -305,11 +305,11 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
 <style is:global>
   /* ---------- HERO : titre géant, la photo s'ouvre en plein écran au défilement ---------- */
-  .hp-hero { --tsz: min(10.4vw, 17vh); --top: calc(var(--header) + 3vh + 1.6vh + 26px + var(--tsz) * 1.64 + 2.4vh); position: relative; height: 210svh; background: var(--coal); color: var(--cream); --q: min(1, calc(var(--p, 0) * 1.6)); }
+  .hp-hero { --tsz: min(6.4vw, 12vh); --top: calc(var(--header) + 3vh + 1.6vh + 26px + var(--tsz) * 1.84 + 2.4vh + 12px); position: relative; height: 210svh; background: var(--coal); color: var(--cream); --q: min(1, calc(var(--p, 0) * 1.6)); }
   .hp-hero__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .hp-hero__top { padding-top: calc(var(--header) + 3vh); position: relative; z-index: 1; max-width: none; transform: translateY(calc(var(--q) * -12vh)); opacity: calc(1 - var(--q) * 1.4); }
   .hp-hero__top .lbl { color: var(--fg-dim); margin-bottom: 1.6vh; }
-  .hp-hero__title { font-size: var(--tsz); line-height: .82; margin: 0; letter-spacing: -.015em; display: flex; flex-direction: column; }
+  .hp-hero__title { font-size: var(--tsz); line-height: .92; margin: 0; letter-spacing: -.015em; display: flex; flex-direction: column; }
   .hp-l1, .hp-l2 { display: flex; align-items: center; white-space: nowrap; gap: .24em; }
   .hp-l2 { justify-content: flex-end; gap: .3em; }
   .hp-pill { display: inline-block; width: 1.9em; height: .7em; border-radius: 999px; overflow: hidden; vertical-align: middle; transform: translateY(-.04em); clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 1.2s var(--ease-io) .5s; }
@@ -324,7 +324,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-hero__frame .sl .pic img { animation: kb 7s linear both; animation-play-state: paused; }
   .hp-hero__frame .sl.on .pic img { animation-play-state: running; }
   @keyframes kb { from { scale: 1.08; } to { scale: 1; } }
-  .hp-hero__sl { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: clamp(16px, 2vw, 26px) clamp(18px, 2.2vw, 30px); font-weight: 800; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(242,239,233,.85); background: linear-gradient(180deg, rgba(20,21,23,.45), rgba(20,21,23,0)); }
+  .hp-hero__sl { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: clamp(16px, 2vw, 26px) clamp(18px, 2.2vw, 30px); font-weight: 650; font-size: 13px; letter-spacing: 0; text-transform: none; color: rgba(242,239,233,.85); background: linear-gradient(180deg, rgba(20,21,23,.45), rgba(20,21,23,0)); }
   .hp-hero__cnt b { color: #fff; }
   .hp-hero__cap { flex: 1; }
   .hp-hero__segs { display: flex; gap: 6px; }
@@ -351,7 +351,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-hero { height: auto; }
     .hp-hero__stick { position: relative; height: auto; overflow: visible; }
     .hp-hero__top { transform: none !important; opacity: 1 !important; padding-top: calc(var(--header) + 14px); }
-    .hp-hero__title { font-size: 14vw; }
+    .hp-hero__title { font-size: 9.4vw; }
     .hp-l1, .hp-l2 { white-space: normal; flex-wrap: wrap; }
     .hp-l2 { justify-content: flex-start; }
     .hp-side { display: none; }
@@ -376,7 +376,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-about__p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--fg-dim); margin: clamp(24px, 3vw, 40px) 0 28px; max-width: 34ch; }
   .hp-about__p strong { color: var(--cream); font-weight: 700; }
   .chips { list-style: none; padding: 0; margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips li { border: 1px solid var(--line-d); border-radius: 999px; padding: 9px 16px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .chips li { border: 1px solid var(--line-d); border-radius: 999px; padding: 9px 16px; font-size: .88rem; font-weight: 650; letter-spacing: 0; text-transform: none; }
   @media (max-width: 900px) {
     .hp-about__media, .hp-about__text { grid-column: 1 / -1; }
     .hp-about__media { margin-right: 22px; }
@@ -386,7 +386,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   /* ---------- MANIFESTE : les mots s'allument ---------- */
   .hp-mani { padding-block: clamp(60px, 10vw, 160px) clamp(100px, 14vw, 220px); }
-  .hp-mani__text { font-size: clamp(2.3rem, 6.6vw, 7.4rem); line-height: .9; margin: 0; max-width: 16ch; }
+  .hp-mani__text { font-size: clamp(1.7rem, 4vw, 4.6rem); line-height: 1; margin: 0; max-width: 22ch; }
   .hp-mani__text .w { overflow: visible; }
   .hp-mani__text .wi { opacity: calc(.16 + .84 * clamp(0, (var(--p, 0) * 2.1 - .35) * var(--n) - var(--i), 1)); transition: opacity .2s linear; }
 
@@ -395,17 +395,17 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-reel__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3vh, 40px); }
   .hp-reel__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; max-width: none; }
   .hp-reel__head .lbl { color: var(--fg-dim); margin: 0; }
-  .hp-reel__title { font-size: clamp(2.6rem, 7vw, 8rem); margin: 0; }
+  .hp-reel__title { font-size: clamp(2rem, 4.6vw, 5.4rem); margin: 0; }
   .hp-reel__track { display: flex; gap: clamp(14px, 1.6vw, 24px); padding-inline: var(--m); width: max-content; will-change: transform; }
   .hp-card { flex: none; width: clamp(280px, 34vw, 560px); margin: 0; }
   .hp-card .pic { aspect-ratio: 4/3; height: auto; }
   .hp-card:nth-child(even) .pic { aspect-ratio: 4/5; width: 78%; }
   .hp-card { display: flex; flex-direction: column; justify-content: center; }
-  .hp-card figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; }
+  .hp-card figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; font-size: .88rem; }
   .hp-card figcaption b { color: var(--red-hi); }
   .hp-card figcaption em { font-style: normal; color: var(--fg-mute); font-weight: 600; letter-spacing: .08em; }
   .hp-card--more { align-self: stretch; width: clamp(220px, 22vw, 340px); border-radius: var(--r); background: var(--red); color: #fff; text-decoration: none; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
-  .hp-card--more .display { font-size: clamp(2rem, 3.4vw, 3.6rem); }
+  .hp-card--more .display { font-size: clamp(1.5rem, 2.3vw, 2.5rem); }
   .hp-card--more .arrow-btn { opacity: 1; width: 64px; height: 64px; }
   .hp-card--more:hover .arrow-btn { background: #fff; color: var(--red); transform: rotate(45deg); }
   .hp-reel__prog { height: 2px; max-width: none; }
@@ -427,7 +427,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-serv { background: var(--cream); }
   .hp-serv__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: end; margin-bottom: clamp(40px, 6vw, 90px); }
   .hp-serv__head .lbl { grid-column: 1 / -1; margin: 0; }
-  .hp-serv__title { white-space: nowrap; grid-column: 1 / span 8; font-size: clamp(3rem, 11vw, 13rem); margin: 0; }
+  .hp-serv__title { white-space: nowrap; grid-column: 1 / span 8; font-size: clamp(2.4rem, 7vw, 8.2rem); margin: 0; }
   .hp-serv__title sup { font-size: .22em; color: var(--red); vertical-align: top; position: relative; top: .5em; margin-left: .2em; letter-spacing: .02em; }
   .hp-serv__intro { grid-column: 9 / span 4; margin: 0; color: rgba(24,25,27,.68); line-height: 1.55; }
   /* Scène collante à gauche (photo + grand numéro), liste à droite */
@@ -439,8 +439,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-sv__img .pic { height: 100%; border-radius: 0; }
   .hp-sv__img .pic img { height: 100%; }
   .hp-sv__frame::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(20,21,23,.7), rgba(20,21,23,0) 45%); pointer-events: none; }
-  .hp-sv__num { position: absolute; z-index: 3; left: 22px; bottom: 6px; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; font-size: clamp(7rem, 15vw, 15rem); line-height: .78; color: var(--cream); letter-spacing: -.02em; }
-  .hp-sv__meta { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-weight: 800; font-size: .72rem; letter-spacing: .16em; }
+  .hp-sv__num { position: absolute; z-index: 3; left: 22px; bottom: 6px; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(4.4rem, 9vw, 9rem); line-height: .85; color: var(--cream); letter-spacing: -.02em; }
+  .hp-sv__meta { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-weight: 650; font-size: .88rem; letter-spacing: 0; }
   .hp-sv__meta b { color: var(--red); }
   .hp-sv__bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
   .hp-sv__bar i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, .14)); transition: transform .6s var(--ease); }
@@ -450,10 +450,10 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-rows > li:last-child { border-bottom: 1px solid var(--line); }
   .hp-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--g); padding: clamp(28px, 4.4vh, 52px) 0; color: var(--ink); text-decoration: none; }
   .hp-row__img { display: none; }
-  .hp-row__n { grid-row: 1; padding-top: .7em; color: var(--red); font-weight: 800; font-size: .74rem; letter-spacing: .14em; }
-  .hp-row__t { grid-column: 2; font-size: clamp(2rem, 4.2vw, 4.6rem); transition: color .5s var(--ease), transform .6s var(--ease); color: rgba(24,25,27,.22); }
+  .hp-row__n { grid-row: 1; padding-top: .7em; color: var(--red); font-weight: 650; font-size: .88rem; letter-spacing: 0; }
+  .hp-row__t { grid-column: 2; font-size: clamp(1.5rem, 2.7vw, 3rem); transition: color .5s var(--ease), transform .6s var(--ease); color: rgba(24,25,27,.22); }
   .hp-row__d { grid-column: 2; margin-top: 14px; color: rgba(24,25,27,.62); font-size: 1rem; line-height: 1.55; max-width: 48ch; opacity: .45; transition: opacity .5s; }
-  .hp-row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font-weight: 800; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); justify-self: start; }
+  .hp-row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); justify-self: start; }
   .hp-row__go .arrow-btn { width: 40px; height: 40px; opacity: 1; background: var(--red); border-color: var(--red); color: #fff; }
   .hp-rows > li.on .hp-row__t { color: var(--ink); }
   .hp-rows > li.on .hp-row__d { opacity: 1; }
@@ -468,7 +468,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-row { grid-template-columns: 34px minmax(0, 1fr); padding: 26px 0 30px; }
     .hp-row__img { display: block; grid-column: 1 / -1; margin-bottom: 18px; }
     .hp-row__img img { height: 100%; }
-    .hp-row__t { color: var(--ink); font-size: clamp(1.9rem, 9vw, 2.6rem); }
+    .hp-row__t { color: var(--ink); font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
     .hp-row__d { opacity: 1; font-size: .92rem; }
     .hp-row__go { opacity: 1; transform: none; }
   }
@@ -479,15 +479,15 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-prest__bg img { height: 100%; transform: translateY(calc((var(--p, .5) - .5) * 12%)) scale(1.06); }
   .hp-prest__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28,30,32,1) 0%, rgba(28,30,32,.35) 45%, rgba(28,30,32,.1) 100%); }
   .hp-prest__in { position: relative; z-index: 2; padding-bottom: clamp(40px, 6vw, 90px); max-width: none; }
-  .hp-prest__title { font-size: clamp(3rem, 10vw, 12rem); margin: 0; max-width: 9ch; }
+  .hp-prest__title { font-size: clamp(2.2rem, 6.4vw, 7.4rem); margin: 0; max-width: 12ch; }
   .hp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding-block: clamp(64px, 8vw, 130px) clamp(40px, 5vw, 80px); align-items: start; }
   .hp-duo__a { display: block; color: var(--cream); text-decoration: none; }
   .hp-duo__a--low { margin-top: clamp(0px, 9vw, 160px); }
   .hp-duo__a .pic img { transition: transform 1.2s var(--ease); }
   .hp-duo__a:hover .pic img { transform: scale(1.06); }
   .hp-duo__meta { display: flex; align-items: center; gap: 18px; padding-top: 18px; }
-  .hp-duo__meta b { color: var(--red-hi); font-size: .74rem; letter-spacing: .14em; }
-  .hp-duo__meta .display { font-size: clamp(1.8rem, 3.6vw, 3.6rem); flex: 1; }
+  .hp-duo__meta b { color: var(--red-hi); font-size: .88rem; letter-spacing: 0; }
+  .hp-duo__meta .display { font-size: clamp(1.4rem, 2.4vw, 2.5rem); flex: 1; }
   .hp-duo__a:hover .arrow-btn, .hp-tesla:hover .arrow-btn { background: var(--red); border-color: var(--red); opacity: 1; transform: rotate(45deg); }
   .hp-tesla { display: block; text-decoration: none; color: var(--cream); padding-bottom: clamp(80px, 11vw, 180px); max-width: var(--max); }
   .hp-tesla__in { display: grid; grid-template-columns: 1fr 1fr; background: var(--coal-2); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-d); }
@@ -496,7 +496,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-tesla:hover .hp-tesla__img img { transform: scale(1.05); }
   .hp-tesla__txt { padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
   .hp-tesla__txt .lbl { color: var(--fg-dim); margin: 0; }
-  .hp-tesla__t { font-size: clamp(2.4rem, 5vw, 5.6rem); margin: 0; }
+  .hp-tesla__t { font-size: clamp(1.8rem, 3.3vw, 3.8rem); margin: 0; }
   .hp-tesla__since { margin: 0; color: var(--fg-dim); }
   .hp-tesla .link { align-self: flex-start; margin-top: 8px; }
   @media (max-width: 900px) {
@@ -518,15 +518,15 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-stor__p { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.55; max-width: 44ch; margin: 28px 0 0; }
   .hp-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
   .hp-figs > div { padding-top: 18px; display: flex; flex-direction: column; gap: 4px; }
-  .hp-figs dt { order: 2; font-weight: 800; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(24,25,27,.55); }
-  .hp-figs dd { order: 1; margin: 0; font-size: clamp(3rem, 6.4vw, 6.6rem); font-variant-numeric: tabular-nums; }
+  .hp-figs dt { order: 2; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; color: rgba(24,25,27,.55); }
+  .hp-figs dd { order: 1; margin: 0; font-size: clamp(2.2rem, 4.2vw, 4.4rem); font-variant-numeric: tabular-nums; }
   .hp-figs > div:last-child dd { color: var(--red); }
   .hp-figs > div > span { order: 3; font-size: .82rem; color: rgba(24,25,27,.62); }
   @media (max-width: 900px) {
     .hp-stor__text, .hp-stor__media { grid-column: 1 / -1; }
     .hp-stor__media { margin-top: 32px; padding-bottom: 26%; }
     .hp-stor__b { left: auto; right: -6px; width: 52%; }
-    .hp-figs dd { font-size: clamp(2.2rem, 12vw, 3.4rem); }
+    .hp-figs dd { font-size: clamp(1.6rem, 7.6vw, 2.4rem); }
   }
 
   /* ---------- LAVAGE ---------- */
@@ -546,7 +546,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-contact__addr { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.6; margin: 24px 0 8px; }
   .hp-contact__addr a { color: var(--ink); }
   .hp-contact__phone { margin: 0 0 28px; }
-  .hp-contact__phone a { text-decoration: none; font-size: clamp(2.8rem, 7.4vw, 7.6rem); color: var(--red); white-space: nowrap; transition: color .3s; }
+  .hp-contact__phone a { text-decoration: none; font-size: clamp(2rem, 5vw, 5.2rem); color: var(--red); white-space: nowrap; transition: color .3s; }
   .hp-contact__phone a:hover { color: var(--ink); }
   .hp-contact__hours .hours th, .hp-contact__hours .hours td { border-color: var(--line); }
   @media (max-width: 900px) { .hp-contact__grid { grid-template-columns: 1fr; } }
@@ -564,7 +564,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   @media (max-width: 900px) { .badge { display: none; } .hp-coord { display: none; } }
 
   section[data-scrub] { overflow: clip; }
-  .bignum { position: absolute; right: -2vw; top: clamp(20px, 4vw, 60px); z-index: 0; pointer-events: none; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; font-size: 34vw; line-height: .75; letter-spacing: -.03em;
+  .bignum { position: absolute; right: -2vw; top: clamp(20px, 4vw, 60px); z-index: 0; pointer-events: none; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: 22vw; line-height: .8; letter-spacing: -.04em;
     color: transparent; -webkit-text-stroke: 1.5px var(--line); transform: translateY(calc((var(--p, .5) - .5) * 30%)); }
   .bg-ink .bignum { -webkit-text-stroke-color: rgba(242,239,233,.09); }
   .hp-serv .bignum { right: auto; left: -2vw; top: auto; bottom: 2vw; }
@@ -573,18 +573,18 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   .hp-word { position: relative; padding-block: clamp(40px, 6vw, 90px); text-align: center; }
   .hp-word__src { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-  .hp-word__t { margin: 0; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 31vw; line-height: .78; letter-spacing: -.02em;
+  .hp-word__t { margin: 0; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 18vw; line-height: .9; letter-spacing: -.04em;
     color: var(--red); background-size: 130% auto; background-position: 50% calc(30% + var(--p, .5) * 40%); -webkit-background-clip: text; background-clip: text;
     transform: scale(calc(.86 + var(--p, .5) * .2)); }
   .hp-word__t.has-img { color: transparent; }
-  .hp-word__sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: clamp(16px, 2vw, 28px) 0 0; font-weight: 800; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg-dim); }
+  .hp-word__sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: clamp(16px, 2vw, 28px) 0 0; font-weight: 650; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--fg-dim); }
   .hp-word__sub span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: middle; }
-  @media (max-width: 900px) { .hp-word__t { font-size: 32vw; background-size: 260% auto; background-position: 85% 40%; } }
+  @media (max-width: 900px) { .hp-word__t { font-size: 19vw; background-size: 260% auto; background-position: 85% 40%; } }
 
   /* ---------- Haut de page : graphisme ---------- */
-  .hp-side { display: flex; flex-direction: column; gap: 10px; border: 0 !important; padding: 0 !important; width: 26vw; max-width: 380px; }
+  .hp-side { display: flex; flex-direction: column; gap: 10px; border: 0 !important; padding: 0 !important; width: 15vw; max-width: 240px; }
   .hp-side .hcar { width: 100%; height: auto; overflow: visible; }
-  .hp-side__t { font-family: var(--f-sans); font-stretch: 100%; font-weight: 750; font-size: 10.5px; letter-spacing: .24em; color: var(--fg-dim); line-height: 1.5; text-transform: uppercase; border-top: 1px solid var(--line-d); padding-top: 10px; }
+  .hp-side__t { font-family: var(--f-sans); font-stretch: 100%; font-weight: 750; font-size: 13px; letter-spacing: 0; color: var(--fg-dim); line-height: 1.5; text-transform: none; border-top: 1px solid var(--line-d); padding-top: 10px; }
   .hp-side__t b { color: var(--red-hi); margin-right: 8px; }
   .hcar path, .hcar circle { stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .hcar__b { stroke: var(--red-hi); stroke-width: 2.2; }
