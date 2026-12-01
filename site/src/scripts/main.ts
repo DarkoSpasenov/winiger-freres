@@ -1,4 +1,4 @@
-import { initCircuit } from './circuit';
+import { initMotion } from './motion';
 
 // --- Révélations au défilement (masques géométriques) ---
 function initReveal() {
@@ -146,4 +146,4 @@ initHours();
 initServiceIndex();
 initForm();
 initLightbox();
-initCircuit();
+initMotion();

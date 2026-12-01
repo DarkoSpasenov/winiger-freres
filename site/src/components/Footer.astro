@@ -3,8 +3,15 @@ import { company, nav, certifications, mapsLink } from '../data/site';
 import Hours from './Hours.astro';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="kerb" aria-hidden="true"></div>
+<footer class="site-footer on-dark">
+  <div class="wrap f-cta">
+    <p class="lbl">Le devis est gratuit</p>
+    <p class="display f-cta__title" data-split>Une question, <em>un devis ?</em></p>
+    <div class="btns">
+      <a class="btn btn--red" data-magnet href={`tel:${company.phoneHref}`}><span>Appeler · {company.phone}</span><span class="arr" aria-hidden="true"></span></a>
+      <a class="btn" data-magnet href="/contact/"><span>Demander un devis</span><span class="arr" aria-hidden="true"></span></a>
+    </div>
+  </div>
   <div class="wrap">
     <div class="grid footer-top">
       <div class="footer-brand">
@@ -37,6 +44,7 @@ const year = new Date().getFullYear();
         <div class="bg-ink" style="background:none"><Hours /></div>
       </div>
     </div>
+    <p class="f-mega" aria-hidden="true">Winiger <i>Frères</i></p>
     <div class="footer-bottom">
       <span>© {year} {company.name} · {company.tagline}</span>
       <nav aria-label="Liens légaux">

@@ -2,193 +2,255 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Btn from '../components/Btn.astro';
-import Sector from '../components/Sector.astro';
-import Todo from '../components/Todo.astro';
 import Hours from '../components/Hours.astro';
-import { company, services, storage, wash, prestigeBrands, mapsLink, certifications } from '../data/site';
+import CarDrawing from '../components/CarDrawing.astro';
+import { company, services, storage, wash, prestigeBrands, mapsLink } from '../data/site';
 
-// Accueil : une photo réelle de l'atelier pour chaque prestation (le texte détaillé est sur /carrosserie/)
-const tileImg: Record<string, string> = {
+// Une photo réelle de l'atelier par prestation (aperçu au survol)
+const rowImg: Record<string, string> = {
   reparation: 'atelier-6194',
   carrosserie: 'atelier-9880',
-  debosselage: 'atelier-fb4',
-  peinture: 'atelier-6314',
+  debosselage: 'huracan-reparation',
+  peinture: 'huracan-cabine',
   vitrages: 'atelier-4916',
   remplacement: 'ext-6177',
-  complementaires: 'atelier-9877',
+  complementaires: 'reception-2023',
 };
-import '../styles/racing.css';
-const ticker = ['Carrosserie toutes marques', 'Prestige & collection', 'TESLA Approved Body Shop', 'Compétition', 'Gardiennage chauffé', 'Tunnel de lavage', 'Grolley · Fribourg'];
+const ticker = ['Carrosserie toutes marques', 'Prestige & collection', 'TESLA Approved Body Shop', 'Restauration', 'Gardiennage', 'Station de lavage'];
+// Défilement horizontal « À l'atelier » : uniquement des photos réelles de l'entreprise
+const reel = [
+  { img: 'atelier-6194', t: "L'atelier", d: 'Grolley · Fribourg' },
+  { img: 'huracan-cabine', t: 'Cabine de peinture', d: 'Lamborghini Huracán' },
+  { img: 'resto-911-caisse', t: 'Restauration', d: 'Porsche 911' },
+  { img: 'atelier-6314', t: 'Préparation', d: 'Avant peinture' },
+  { img: 'cup-reparation', t: 'Compétition', d: 'Porsche 911 Cup' },
+  { img: 'gt3-enseigne', t: 'Sport', d: 'Porsche 911 GT3' },
+  { img: 'reception-2023', t: 'La réception', d: 'Accueil des clients' },
+] as const;
+const heroSlides = [
+  { img: 'atelier-vue-haute', cap: "L'atelier vu d'en haut · Grolley", pos: '52% 62%' },
+];
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 ---
 <Base
   title="Winiger Frères · Carrosserie de Grolley (Fribourg) — depuis 2004"
   description="Carrosserie toutes marques à Grolley (FR) depuis 2004 : réparation, peinture, vitrages, véhicules de prestige et de collection, TESLA Approved Body Shop, gardiennage chauffé et tunnel de lavage."
   schema
 >
-  <!-- ========== S1 · DÉPART ========== -->
-  <section class="h-hero" id="depart" aria-labelledby="h-hero-title">
-    <Sector n="1" name="Départ" id="ligne-depart" href="#depart" ghost />
-    <Pic name="ext-008" class="h-hero__bg h-hero__bg--wide" sizes="100vw" priority mask={false} position="50% 92%" />
-    <Pic name="ext-009" class="h-hero__bg h-hero__bg--tall" sizes="100vw" priority mask={false} position="50% 96%" />
-    <div class="h-hero__shade" aria-hidden="true"></div>
-    <div class="wrap h-hero__inner">
-      <div class="h-start" id="ligne-depart" aria-hidden="true">
-        <span class="wp" data-wp="l"></span>
-      </div>
-      <p class="h-hero__kicker mono">Carrosserie de Grolley <b>·</b> depuis {company.founded}</p>
-      <h1 id="h-hero-title" class="display giant h-hero__title">
-        <span class="line">La précision</span>
-        <span class="line">pour passion<span class="red">.</span></span>
+  <!-- ========== HERO : photo plein écran, titre posé dessus ========== -->
+  <section class="hp-hero on-dark" data-hero data-scrub="top" data-after-loader aria-labelledby="hp-title">
+    <div class="hp-hero__frame" data-slides>
+      {heroSlides.map((h, k) => (
+        <div class={`sl${k === 0 ? ' on' : ''}`} data-cap={h.cap}><Pic name={h.img as any} class="hp-hero__img" sizes="100vw" priority={k === 0} mask={false} position={h.pos} /></div>
+      ))}
+      <div class="hp-hero__shade" aria-hidden="true"></div>
+      {heroSlides.length > 1 && <div class="wrap hp-hero__sl" aria-hidden="true">
+        <span class="hp-hero__cnt"><b data-sl-n>01</b> / {String(heroSlides.length).padStart(2, '0')}</span>
+        <span class="hp-hero__cap" data-sl-cap>{heroSlides[0].cap}</span>
+        <span class="hp-hero__segs">{heroSlides.map(() => <i></i>)}</span>
+      </div>}
+    </div>
+    <div class="wrap hp-hero__in">
+      <p class="lbl hp-hero__meta" data-rv>Carrosserie à Grolley depuis {company.founded}</p>
+      <h1 id="hp-title" class="display hp-hero__title" data-split>
+        <span class="hp-l1">La précision</span>
+        <span class="hp-l2"><em>pour</em> passion</span>
       </h1>
-      <div class="btns h-hero__btns">
-        <Btn href="/carrosserie/" variant="red">Nos prestations</Btn>
-        <Btn href={`tel:${company.phoneHref}`}>{company.phone}</Btn>
+      <div class="hp-hero__bar">
+        <p class="hp-hero__intro">Carrosserie toutes marques, prestige &amp; collection, gardiennage et station de lavage à Grolley.</p>
+        <div class="btns">
+          <Btn href="/contact/" variant="red">Demander un devis</Btn>
+          <Btn href={`tel:${company.phoneHref}`}>{company.phone}</Btn>
+        </div>
       </div>
     </div>
+    <a class="badge" href="#entreprise" aria-label="Descendre vers l'entreprise">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bdg" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+        <text><textPath href="#bdg" textLength="462" lengthAdjust="spacing">Carrosserie de Grolley · Depuis 2004 · </textPath></text></svg>
+      <span class="badge__arr" aria-hidden="true">↓</span>
+    </a>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      {[0, 1].map(() => <span>{ticker.map((t) => <span>{t}<i></i></span>)}</span>)}
+  <div class="mq" aria-hidden="true">
+    <div class="mq__track">
+      {[0, 1].map(() => <span>{ticker.map((t) => <span class="mq__item">{t}<i class="mq__dot"></i></span>)}</span>)}
     </div>
   </div>
 
-  <!-- ========== S2 · L'ENTREPRISE ========== -->
-  <section class="section h-story" id="entreprise" aria-labelledby="h-story-title">
-    <span class="wp" data-wp="l" style="top:40px"></span>
-    <Sector n="2" name="L'entreprise" id="entreprise" />
-    <div class="wrap grid h-story__grid">
-      <div class="h-story__media">
-        <Pic name="atelier-fb1" ratio="16/10" sizes="(min-width: 901px) 58vw, 100vw" class="corner-tl" />
+  <!-- ========== L'ENTREPRISE ========== -->
+  <section class="section bg-ink hp-about" data-scrub id="entreprise" aria-labelledby="hp-about-title">
+    <span class="bignum" aria-hidden="true">02</span>
+    <div class="wrap hp-about__grid">
+      <div class="hp-about__media">
+        <Pic name="atelier-cabines" ratio="4/5" sizes="(min-width: 901px) 44vw, 100vw" mask={false} position="40% 50%" />
       </div>
-      <div class="h-story__text">
-        <p class="h-year display" aria-hidden="true">2004</p>
-        <h2 id="h-story-title" class="display h2">Deux frères,<br />une passion.</h2>
-        <ul class="h-drivers" aria-label="Les fondateurs">
-          {company.founders.map((f, i) => (
-            <li><span class="plate">{i + 1}</span><strong>{f.first} <span>{f.last}</span></strong></li>
-          ))}
-        </ul>
-        <Btn href="/entreprise/">Notre histoire</Btn>
+      <div class="hp-about__text">
+        <p class="lbl" data-rv>L'entreprise</p>
+        <h2 id="hp-about-title" class="display h2" data-split>Deux frères, un atelier</h2>
+        <p class="hp-about__p" data-rv>Richard et Fabrice Winiger ont fondé la Carrosserie de Grolley en {company.founded}. On y répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
+        <ol class="hp-tl" data-rv>
+          <li><b>2004</b><span>Création de l'atelier à Grolley</span></li>
+          <li><b>2021</b><span>TESLA Approved Body Shop</span></li>
+          <li><b>2026</b><span>Agrandissement et showroom</span></li>
+        </ol>
+        <p class="hp-about__tags" data-rv>Membre Carrosserie Suisse · Entreprise formatrice</p>
+        <div data-rv><Btn href="/entreprise/">Notre histoire</Btn></div>
       </div>
-    </div>
-    <div class="wrap h-strip3">
-      <Pic name="enseigne-6221" ratio="4/3" sizes="(min-width: 901px) 32vw, 100vw" />
-      <Pic name="atelier-2441" ratio="4/3" sizes="(min-width: 901px) 32vw, 100vw" />
-      <Pic name="atelier-6191" ratio="4/3" sizes="(min-width: 901px) 32vw, 100vw" />
     </div>
   </section>
 
-  <!-- ========== S3 · CARROSSERIE ========== -->
-  <section class="section bg-paper h-services" id="carrosserie" aria-labelledby="h-serv-title">
-    <span class="wp" data-wp="r" style="top:40px"></span>
-    <Sector n="3" name="Carrosserie" id="carrosserie" />
+  <!-- ========== MANIFESTE ========== -->
+  <section class="bg-ink hp-mani" data-scrub aria-label="Notre exigence">
     <div class="wrap">
-      <div class="h-head">
-        <h2 id="h-serv-title" class="display h2">Toutes marques<span class="red">.</span><br />Tous travaux<span class="red">.</span></h2>
-        <Btn href="/carrosserie/" variant="solid">Toutes les prestations</Btn>
-      </div>
-      <ol class="tiles">
-        {services.map((s, i) => (
-          <li class={`tile tile--${i + 1}`}>
-            <a href={`/carrosserie/#${s.id}`}>
-              <Pic name={tileImg[s.id] as any} sizes="(min-width: 901px) 50vw, 100vw" alt="" />
-              <span class="tile__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="tile__title">{s.title}</span>
-            </a>
-          </li>
-        ))}
-        <li class="tile tile--cta">
-          <div>
-            <p class="mono">Inclus</p>
-            <ul>
-              <li>Devis gratuits</li>
-              <li>Voitures de remplacement</li>
-              <li>Gestion des sinistres</li>
-              <li>Qualité FCR</li>
-            </ul>
-            <Btn href="/contact/" variant="solid">Demander un devis</Btn>
-          </div>
-        </li>
-      </ol>
+      <p class="display hp-mani__text" data-words>Une citadine, une <em>Ferrari</em>, une <em>Tesla</em> ou une vieille 911 : à l'atelier, elles passent toutes par les mêmes mains.</p>
+      <CarDrawing />
     </div>
   </section>
 
-  <!-- ========== S4 · PRESTIGE ========== -->
-  <section class="bg-ink h-prestige on-dark" id="prestige" aria-labelledby="h-pres-title">
-    <span class="wp" data-wp="r" style="top:40px"></span>
-    <Sector n="4" name="Prestige" id="prestige" side="r" />
-    <div class="h-full">
-      <Pic name="ferrari-6215" sizes="100vw" mask={false} position="50% 55%" />
-      <div class="h-full__shade" aria-hidden="true"></div>
-      <div class="wrap h-full__text">
-        <h2 id="h-pres-title" class="display h1">Sport,<br />prestige<br /><span class="red">& collection</span></h2>
+  <!-- ========== À L'ATELIER : défilement horizontal ========== -->
+  <section class="bg-ink hp-reel" data-hsec aria-labelledby="hp-reel-title">
+    <div class="hp-reel__stick">
+      <div class="wrap hp-reel__head">
+        <h2 id="hp-reel-title" class="display hp-reel__title">À l'atelier</h2>
+        <p class="lbl">Photos prises chez nous</p>
+      </div>
+      <div class="hp-reel__track" data-htrack>
+        {reel.map((r, i) => (
+          <figure class="hp-card" data-cursor="Atelier">
+            <Pic name={r.img as any} sizes="(min-width: 901px) 34vw, 80vw" mask={false} />
+            <figcaption><b>{String(i + 1).padStart(2, '0')}</b><span>{r.t}</span><em>{r.d}</em></figcaption>
+          </figure>
+        ))}
+        <a class="hp-card hp-card--more" href="/locaux/">
+          <span class="display">Toutes<br />les photos</span>
+          <span class="arrow-btn" set:html={arrow}></span>
+        </a>
+      </div>
+      <div class="wrap hp-reel__prog" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ========== PRESTATIONS ========== -->
+  <section class="section hp-serv" data-scrub id="carrosserie" aria-labelledby="hp-serv-title">
+    <span class="bignum" aria-hidden="true">03</span>
+    <div class="wrap">
+      <div class="hp-serv__head">
+        <p class="lbl" data-rv>Carrosserie &amp; services</p>
+        <h2 id="hp-serv-title" class="display hp-serv__title" data-split>Prestations<sup>({String(services.length).padStart(2, '0')})</sup></h2>
+        <p class="hp-serv__intro" data-rv>Toutes marques, tous travaux. Devis gratuits, voitures de remplacement et accompagnement dans la gestion des sinistres.</p>
+      </div>
+      <div class="hp-sv" data-sv>
+        <div class="hp-sv__stage" aria-hidden="true">
+          <div class="hp-sv__frame">
+            {services.map((sv, i) => <div class:list={['hp-sv__img', i === 0 && 'on']} data-sv-img={i}><Pic name={rowImg[sv.id] as any} sizes="(min-width: 901px) 40vw, 1px" alt="" mask={false} /></div>)}
+            <span class="hp-sv__num" data-sv-num>01</span>
+          </div>
+          <div class="hp-sv__meta"><span class="hp-sv__bar"><i data-sv-bar></i></span><span><b data-sv-cur>01</b> / {String(services.length).padStart(2, '0')}</span></div>
+        </div>
+        <ol class="hp-rows">
+          {services.map((sv, i) => (
+            <li data-sv-row={i} class:list={[i === 0 && 'on']}>
+              <a href={`/carrosserie/#${sv.id}`} class="hp-row">
+                <Pic name={rowImg[sv.id] as any} class="hp-row__img" ratio="16/10" sizes="(max-width: 900px) 90vw, 1px" alt="" mask={false} />
+                <span class="hp-row__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="hp-row__t display">{sv.title}</span>
+                <span class="hp-row__d">{sv.text}</span>
+                <span class="hp-row__go">En savoir plus <span class="arrow-btn" set:html={arrow}></span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="hp-serv__cta" data-rv>
+        <Btn href="/carrosserie/" variant="solid">Toutes les prestations</Btn>
+        <Btn href="/contact/">Demander un devis</Btn>
       </div>
     </div>
-    <div class="ticker ticker--brands" aria-hidden="true">
-      <div class="ticker__track">
-        {[0, 1].map(() => <span>{prestigeBrands.map((b) => <span>{b}<i></i></span>)}</span>)}
+  </section>
+
+  <!-- ========== MOT GÉANT REMPLI DE PHOTO ========== -->
+  <section class="bg-ink hp-word" data-scrub aria-hidden="true">
+    <p class="hp-word__t">Passion</p>
+    <p class="hp-word__sub"><span>Ferrari</span><span>Porsche</span><span>Lamborghini</span><span>Tesla</span></p>
+  </section>
+
+  <!-- ========== PRESTIGE ========== -->
+  <section class="bg-ink hp-prest" id="prestige" aria-labelledby="hp-prest-title">
+    <div class="hp-prest__hero" data-scrub>
+      <Pic name="ferrari-6215" class="hp-prest__bg" sizes="100vw" mask={false} position="50% 55%" />
+      <div class="hp-prest__shade" aria-hidden="true"></div>
+      <div class="wrap hp-prest__in">
+        <p class="lbl" data-rv>Prestige &amp; collection</p>
+        <h2 id="hp-prest-title" class="display hp-prest__title" data-split>Sport, prestige <em>&amp; collection</em></h2>
+      </div>
+    </div>
+    <div class="mq mq--cream" aria-hidden="true">
+      <div class="mq__track" style="animation-direction: reverse">
+        {[0, 1].map(() => <span>{prestigeBrands.map((b) => <span class="mq__item">{b}<i class="mq__dot"></i></span>)}</span>)}
       </div>
     </div>
     <p class="sr-only">Marques réparées régulièrement à l'atelier : {prestigeBrands.join(', ')}.</p>
-    <div class="wrap h-trio">
-      <a href="/prestige-collection/#restauration" class="h-trio__a">
-        <Pic name="resto-alpine-tolerie" ratio="4/5" sizes="(min-width: 901px) 32vw, 100vw" alt="" position="35% 50%" />
-        <span class="tile__title">Restauration</span>
+    <div class="wrap hp-duo">
+      <a href="/prestige-collection/#restauration" class="hp-duo__a" data-rv data-cursor="Voir">
+        <Pic name="resto-alpine-tolerie" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="35% 50%" />
+        <span class="hp-duo__meta"><b>01</b><span class="display">Restauration</span><span class="arrow-btn" set:html={arrow}></span></span>
       </a>
-      <a href="/prestige-collection/#competition" class="h-trio__a h-trio__a--low">
-        <Pic name="course-gt4" ratio="4/5" sizes="(min-width: 901px) 32vw, 100vw" alt="" position="60% 50%" />
-        <span class="tile__title">Compétition</span>
-      </a>
-      <a href="/prestige-collection/#tesla" class="h-trio__a h-tesla">
-        <Pic name="tesla-model-y" class="h-tesla__bg" sizes="(min-width: 901px) 32vw, 100vw" alt="" mask={false} position="30% 55%" />
-        <span class="mono">Agrément constructeur</span>
-        <strong>TESLA<br />Approved<br />Body Shop</strong>
-        <span class="mono red">Depuis mai 2021</span>
-        <span class="link">La compétence Tesla <span class="arr" aria-hidden="true"></span></span>
+      <a href="/prestige-collection/#competition" class="hp-duo__a hp-duo__a--low" data-cursor="Voir" data-rv style="--d:2">
+        <Pic name="course-gt4" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="60% 50%" />
+        <span class="hp-duo__meta"><b>02</b><span class="display">Compétition</span><span class="arrow-btn" set:html={arrow}></span></span>
       </a>
     </div>
+    <a href="/prestige-collection/#tesla" class="wrap hp-tesla">
+      <div class="hp-tesla__in">
+        <Pic name="tesla-model-y" class="hp-tesla__img" sizes="(min-width: 901px) 50vw, 100vw" alt="" position="30% 60%" />
+        <div class="hp-tesla__txt">
+          <p class="lbl">Agrément constructeur</p>
+          <p class="display hp-tesla__t" data-split>TESLA Approved <em>Body Shop</em></p>
+          <p class="hp-tesla__since">Membre du réseau depuis mai 2021</p>
+          <span class="link">La compétence Tesla</span>
+        </div>
+      </div>
+    </a>
   </section>
 
-  <!-- ========== S5 · GARDIENNAGE ========== -->
-  <section class="section h-storage" id="gardiennage" aria-labelledby="h-stor-title">
-    <span class="wp" data-wp="l" style="top:40px"></span>
-    <Sector n="5" name="Gardiennage" id="gardiennage" />
-    <div class="wrap">
-      <div class="h-head">
-        <h2 id="h-stor-title" class="display h2">Au chaud<span class="red">.</span><br />À l'abri<span class="red">.</span></h2>
-        <Btn href="/gardiennage/" variant="solid">Gardiennage</Btn>
-      </div>
-      <div class="h-bays">
-        <Pic name="gard-sportives" class="b1" sizes="(min-width: 901px) 58vw, 100vw" />
-        <Pic name="gard-1" class="b2" sizes="(min-width: 901px) 40vw, 100vw" mask="corner" />
-        <Pic name="gard-3" class="b3" sizes="(min-width: 901px) 40vw, 100vw" mask="corner" />
-      </div>
-      <dl class="h-figs">
-        <div><dt>Sous-sol chauffé</dt><dd>−1</dd><span>avec ascenseur</span></div>
-        <div><dt>Durée</dt><dd>1–12</dd><span>mois</span></div>
-        <div><dt>Dès</dt><dd>200.–</dd><span>CHF / mois</span></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ========== S6 · STATION DE LAVAGE ========== -->
-  <section class="section bg-ink h-wash on-dark" id="lavage" aria-labelledby="h-wash-title">
-    <span class="wp" data-wp="r" style="top:40px"></span>
-    <Sector n="6" name="Lavage" id="lavage" side="r" />
-    <div class="wrap grid h-wash__grid">
-      <div class="h-wash__media">
-        <Pic name="tunnel-porsche" ratio="2/3" sizes="(min-width: 901px) 30vw, 80vw" position="50% 55%" />
-      </div>
-      <div class="h-wash__text">
-        <h2 id="h-wash-title" class="display h2">Tunnel<br />de lavage<span class="red">.</span></h2>
-        <p class="h-wash__price"><span>{wash.priceFrom}</span> <Todo text="tarif à confirmer" /></p>
-        <dl class="spec">
-          <div><dt>Adresse</dt><dd>{wash.street}</dd></div>
-          <div><dt>Horaires</dt><dd><Todo /></dd></div>
-          <div><dt>Paiement</dt><dd><Todo /></dd></div>
+  <!-- ========== GARDIENNAGE ========== -->
+  <section class="section hp-stor" data-scrub id="gardiennage" aria-labelledby="hp-stor-title">
+    <span class="bignum" aria-hidden="true">05</span>
+    <div class="wrap hp-stor__grid">
+      <div class="hp-stor__text">
+        <p class="lbl" data-rv>Gardiennage</p>
+        <h2 id="hp-stor-title" class="display h2" data-split>Gardiennage <em>au sous-sol</em></h2>
+        <p class="hp-stor__p" data-rv>{storage.intro} {storage.duration}.</p>
+        <dl class="hp-figs">
+          <div data-rv><dt>Sous-sol chauffé</dt><dd class="display">−<span data-count-to="1">0</span></dd><span>avec ascenseur</span></div>
+          <div data-rv style="--d:1"><dt>Durée</dt><dd class="display"><span data-count-to="12">0</span></dd><span>mois au maximum</span></div>
+          <div data-rv style="--d:2"><dt>Dès</dt><dd class="display"><span data-count-to="200">0</span>.–</dd><span>CHF par mois</span></div>
         </dl>
-        <div class="btns" style="margin-top:32px">
+        <div data-rv><Btn href="/gardiennage/" variant="solid">Gardiennage &amp; tarifs</Btn></div>
+      </div>
+      <div class="hp-stor__media">
+        <Pic name="gard-sportives" class="hp-stor__a" sizes="(min-width: 901px) 50vw, 100vw" mask={false} />
+        <Pic name="gard-1" class="hp-stor__b" sizes="(min-width: 901px) 24vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LAVAGE ========== -->
+  <section class="section bg-ink hp-wash" data-scrub id="lavage" aria-labelledby="hp-wash-title">
+    <span class="bignum" aria-hidden="true">06</span>
+    <div class="wrap hp-wash__grid">
+      <div class="hp-wash__media">
+        <Pic name="lavage-haute-pression" ratio="4/5" sizes="(min-width: 901px) 34vw, 100vw" mask={false} position="45% 50%" />
+        <Pic name="tunnel-porsche" class="hp-wash__small" ratio="3/4" sizes="(min-width: 901px) 18vw, 40vw" position="50% 55%" />
+      </div>
+      <div class="hp-wash__text">
+        <p class="lbl" data-rv>Lavage</p>
+        <h2 id="hp-wash-title" class="display h2" data-split>Station de <em>lavage</em></h2>
+        <p class="hp-wash__p" data-rv>{wash.type}. {wash.promise} Et une piste de lavage haute pression sous l'auvent rouge.</p>
+        <dl class="spec" data-rv>
+          <div><dt>Adresse</dt><dd>{wash.street}, {company.zip} {company.city}</dd></div>
+        </dl>
+        <div class="btns" data-rv style="margin-top:32px">
           <Btn href="/station-de-lavage/" variant="solid">La station</Btn>
           <Btn href={mapsLink(wash.mapsQuery)} external>Itinéraire</Btn>
         </div>
@@ -196,262 +258,288 @@ const ticker = ['Carrosserie toutes marques', 'Prestige & collection', 'TESLA Ap
     </div>
   </section>
 
-  <!-- ========== LOCAUX ========== -->
-  <section class="section h-place" id="locaux" aria-labelledby="h-place-title">
-    <span class="wp" data-wp="l" style="top:40px"></span>
-    <div class="wrap">
-      <div class="h-head">
-        <h2 id="h-place-title" class="display h2">Industrie-Ouest 11<span class="red">.</span></h2>
-        <Btn href="/locaux/" variant="solid">Toutes les photos</Btn>
-      </div>
-      <div class="h-mosaic">
-        <Pic name="ext-009" class="m2" sizes="(min-width: 901px) 30vw, 85vw" position="50% 60%" />
-        <Pic name="atelier-fb2" class="m3" sizes="(min-width: 901px) 40vw, 85vw" />
-        <Pic name="ext-016" class="m4" sizes="(min-width: 901px) 26vw, 85vw" />
-        <Pic name="ext-5161" class="m5" sizes="(min-width: 901px) 34vw, 85vw" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== S7 · CONTACT / S8 · ARRIVÉE ========== -->
-  <section class="section bg-ink h-contact on-dark" id="contact" aria-labelledby="h-contact-title">
-    <span class="wp" data-wp="r" style="top:40px"></span>
-    <Sector n="7" name="Contact" id="contact" side="r" />
-    <div class="wrap">
-      <h2 id="h-contact-title" class="display giant">Ligne<br />d'arrivée<span class="red">.</span></h2>
-      <div class="grid h-contact__grid">
-        <div class="h-contact__info">
-          <p class="h-contact__phone"><a href={`tel:${company.phoneHref}`}>{company.phone}</a></p>
-          <address>
-            {company.street}, {company.zip} {company.city}<br />
-            <a href={`mailto:${company.email}`}>{company.email}</a>
-          </address>
-          <div class="btns" style="margin-top:32px">
-            <Btn href={`tel:${company.phoneHref}`} variant="red">Appeler</Btn>
-            <Btn href={mapsLink(company.mapsQuery)} external>Itinéraire</Btn>
-            <Btn href="/contact/">Écrire</Btn>
-          </div>
+  <!-- ========== CONTACT ========== -->
+  <section class="section hp-contact" data-scrub id="contact" aria-labelledby="hp-contact-title">
+    <span class="bignum" aria-hidden="true">07</span>
+    <div class="wrap hp-contact__grid">
+      <div>
+        <p class="lbl" data-rv>Contact</p>
+        <h2 id="hp-contact-title" class="display h2" data-split>Route de l'Industrie-<em>Ouest 11</em></h2>
+        <p class="hp-contact__addr" data-rv>{company.zip} {company.city} · canton de Fribourg<br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
+        <p class="hp-contact__phone" data-rv><a href={`tel:${company.phoneHref}`} class="display">{company.phone}</a></p>
+        <div class="btns" data-rv>
+          <Btn href={mapsLink(company.mapsQuery)} external variant="solid">Itinéraire</Btn>
+          <Btn href="/contact/">Écrire</Btn>
         </div>
-        <div class="h-contact__hours"><Hours /></div>
       </div>
-    </div>
-    <div class="h-finish" id="arrivee">
-      <span class="wp" data-wp="self" style="left:50%"></span>
-      <Sector n="8" name="Arrivée" id="arrivee" ghost />
-      <div class="checker h-finish__band" aria-hidden="true"></div>
-      <div class="wrap h-finish__meta"><span class="mono">Arrivée</span><span class="mono">{certifications.map((c) => c.name).join(' · ')}</span></div>
+      <div class="hp-contact__hours" data-rv>
+        <p class="lbl">Horaires</p>
+        <Hours />
+      </div>
     </div>
   </section>
 </Base>
 
 <style is:global>
-  .wp { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
-  section { position: relative; }
-
-  /* HERO — photo plein écran (portrait sur téléphone), drapeau de départ */
-  .h-hero { min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; color: var(--white); overflow: hidden; background: var(--ink); }
-  .h-hero__bg { position: absolute !important; inset: 0; background: var(--ink); }
-  .h-hero__bg img { height: 100%; animation: heroZoom 9s var(--ease) both; }
-  @keyframes heroZoom { from { transform: scale(1.12); } }
-  .h-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,25,27,.15) 0%, rgba(23,25,27,0) 30%, rgba(23,25,27,.55) 62%, rgba(23,25,27,.92) 100%); }
-  .h-hero__inner { position: relative; z-index: 4; padding-top: calc(var(--header) + 24px); padding-bottom: clamp(36px, 5vw, 72px); }
-  .h-hero__kicker { color: rgba(255,255,255,.85); margin: 0 0 14px; }
-  .h-hero__kicker b { color: #ff5c6c; font-weight: 500; }
-  .h-hero__title { margin: 0 0 clamp(24px, 3vw, 40px); font-size: min(clamp(2.2rem, 4.8vw, 5.2rem), 6cqi); text-shadow: 0 2px 30px rgba(0,0,0,.25); }
-  .h-hero__title .line { display: block; white-space: nowrap; }
-  .h-hero__title .line:last-child { padding-left: 0.5em; }
-  .h-hero .btn:not(.btn--red) { --fg: var(--white); --bd: rgba(255,255,255,.75); background: rgba(23,25,27,.25); }
-  .h-hero .btn:not(.btn--red):hover { --bg: var(--white); --fg: var(--ink); background: var(--white); }
-  .h-hero__grid { position: relative; z-index: 4; height: 32px; background-size: 16px 16px; }
-
-  /* Drapeau à damier : la ligne du circuit part du pied du mât */
-  .h-start { position: relative; height: 24px; margin: 0 0 14px calc(var(--m) * -0.54 - 7px); }
-  @media (max-width: 900px) { .h-start { margin-left: -18px; } }
-  .h-start .wp { top: auto; bottom: 0; left: 7px; }
-  .h-hero__bg--tall { display: none; }
-  @media (prefers-reduced-motion: reduce) { .h-hero__bg img { animation: none; } }
-
+  /* ---------- HERO : photo plein écran, le titre posé dessus ---------- */
+  .hp-hero { position: relative; height: 100svh; min-height: 560px; background: var(--coal); color: var(--cream); overflow: hidden; }
+  .hp-hero__frame { position: absolute; inset: 0; overflow: hidden; transform: translateY(calc(var(--p, 0) * 30%)); }
+  .hp-hero__frame .sl { position: absolute; inset: 0; z-index: 0; clip-path: inset(0 0 0 100%); }
+  .hp-hero__frame .sl.was { z-index: 1; clip-path: inset(0); }
+  .hp-hero__frame .sl.on { z-index: 2; clip-path: inset(0); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1); }
+  .hp-hero__img { position: absolute !important; inset: 0; border-radius: 0; }
+  .hp-hero__img img { height: 100%; filter: contrast(1.08) saturate(1.06); }
+  .hp-hero__frame .sl .pic img { animation: kb 7.5s linear both; animation-play-state: paused; }
+  .hp-hero__frame .sl.on .pic img, .hp-hero__frame .sl.was .pic img { animation-play-state: running; }
+  @keyframes kb { from { scale: 1.12; } to { scale: 1.02; } }
+  .hp-hero__shade { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(0deg, rgba(16,17,19,.92) 0%, rgba(16,17,19,.55) 34%, rgba(16,17,19,0) 62%), linear-gradient(180deg, rgba(16,17,19,.55) 0%, rgba(16,17,19,0) 22%); }
+  .hp-hero__sl { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--header) + 10px); max-width: none; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 13px; color: rgba(242,239,233,.8); }
+  .hp-hero__cnt { font-variant-numeric: tabular-nums; white-space: nowrap; } .hp-hero__cnt b { color: #fff; }
+  .hp-hero__cap { flex: 1; }
+  .hp-hero__segs { display: flex; gap: 6px; }
+  .hp-hero__segs i { width: 40px; height: 2px; background: rgba(242,239,233,.3); position: relative; overflow: hidden; }
+  .hp-hero__segs i::after { content: ''; position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: left; }
+  .hp-hero__segs i.done::after { transform: scaleX(1); }
+  .hp-hero__segs i.cur::after { animation: seg 5.5s linear forwards; }
+  @keyframes seg { to { transform: scaleX(1); } }
+  .hp-hero__in { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; max-width: none; padding-bottom: clamp(24px, 4vh, 48px);
+    transform: translateY(calc(var(--p, 0) * -18vh)); opacity: calc(1 - var(--p, 0) * 1.6); }
+  .hp-hero__meta { color: rgba(242,239,233,.8); margin: 0 0 1.4vh; }
+  .hp-hero__title { font-size: min(10.4vw, 19vh); line-height: .88; margin: 0; letter-spacing: -.02em; display: flex; flex-direction: column; text-shadow: 0 2px 40px rgba(0,0,0,.25); }
+  .hp-l1, .hp-l2 { display: flex; flex-wrap: wrap; gap: 0 .24em; }
+  .hp-l2 { padding-left: 1.1em; }
+  .hp-hero__bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(18px, 3vh, 34px); padding-top: clamp(16px, 2.4vh, 24px); border-top: 1px solid rgba(242,239,233,.22); }
+  .hp-hero__intro { max-width: 40ch; margin: 0; color: rgba(242,239,233,.86); font-size: clamp(.98rem, 1.15vw, 1.12rem); line-height: 1.5; }
+  .hp-hero .badge { bottom: calc(clamp(24px, 4vh, 48px) + 130px); }
   @media (max-width: 900px) {
-    .h-hero { min-height: max(540px, 88svh); }
-    .h-hero__title { font-size: min(clamp(1.9rem, 8.6vw, 3.4rem), 9cqi); }
-    .h-hero__title .line { white-space: normal; }
-    .h-hero__title .line:last-child { padding-left: 0; }
-    .h-hero__bg--wide { display: none; }
-    .h-hero__bg--tall { display: block; }
-    /* Mobile : la photo d'abord (Ferrari visible), le texte dessous */
-    .h-hero { min-height: 0; justify-content: flex-start; }
-    .h-hero__bg--tall { position: relative !important; inset: auto; height: auto; aspect-ratio: 4 / 5; }
-    .h-hero__bg--tall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .h-hero__shade { background: linear-gradient(180deg, rgba(23,25,27,.2) 0%, rgba(23,25,27,0) 14%, rgba(23,25,27,0) 58%, rgba(23,25,27,.9) 68%, var(--ink) 74%); }
-    .h-hero__inner { padding-top: 0; margin-top: -36px; padding-bottom: 28px; }
-    .h-start { height: 20px; margin-bottom: 8px; }
-    .h-hero__kicker { font-size: .68rem; margin-bottom: 8px; }
-    .h-hero__title { font-size: clamp(1.6rem, 7.4vw, 2.4rem); margin-bottom: 18px; }
-    .h-hero__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-    .h-hero__btns .btn { min-height: 44px; padding: 10px 14px; font-size: .74rem; gap: .6em; }
-    .h-hero { padding-top: var(--header); }
+    .hp-hero { min-height: 600px; }
+    .hp-hero__segs { display: none; }
+    .hp-hero__sl { font-size: 11px; gap: 10px; }
+    .hp-hero__title { font-size: 13.2vw; }
+    .hp-l2 { padding-left: 0; }
+    .hp-hero__shade { background: linear-gradient(0deg, rgba(16,17,19,.95) 0%, rgba(16,17,19,.62) 44%, rgba(16,17,19,0) 72%), linear-gradient(180deg, rgba(16,17,19,.6) 0%, rgba(16,17,19,0) 22%); }
+    .hp-hero__intro { font-size: .95rem; }
+    .hp-hero .badge { display: none; }
   }
 
-  /* Bandeau défilant */
-  .ticker { position: relative; z-index: 5; background: var(--red); color: var(--white); overflow: hidden; padding: 14px 0; border-bottom: 6px solid transparent; border-image: var(--kerb) 6; }
-  .ticker__track { display: flex; width: max-content; animation: tick 38s linear infinite; }
-  .ticker__track > span { display: flex; }
-  .ticker__track span span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-weight: 800; font-stretch: 125%; font-style: italic; text-transform: uppercase; font-size: clamp(1rem, 1.6vw, 1.45rem); letter-spacing: -0.01em; white-space: nowrap; }
-  .ticker__track i { width: 4px; height: 16px; background: rgba(255,255,255,.85); flex: none; transform: skewX(-20deg); }
-  .ticker--brands { background: var(--ink); border: 0; border-block: 1px solid rgba(255,255,255,.16); padding: 22px 0; }
-  .ticker--brands .ticker__track { animation-duration: 46s; animation-direction: reverse; }
-  .ticker--brands .ticker__track span span { font-size: clamp(1.4rem, 3vw, 2.8rem); color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.7); }
-  .ticker--brands .ticker__track i { background: var(--red); width: 10px; height: 10px; transform: rotate(45deg); }
-  @keyframes tick { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
-
-  /* Titre + bouton sur une ligne */
-  .h-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(36px, 5vw, 72px); }
-  .h-head .display { flex: 1 1 520px; min-width: 0; }
-
-  /* ENTREPRISE */
-  .h-story__grid { align-items: end; row-gap: 40px; }
-  .h-story__media { grid-column: 1 / span 7; }
-  .h-story__text { grid-column: 8 / span 5; padding-bottom: 8px; }
-  .h-year { font-size: min(clamp(5rem, 13vw, 13rem), 30cqi) !important; }
-  .h-year { font-size: clamp(5rem, 13vw, 13rem); color: transparent; -webkit-text-stroke: 2px var(--red); margin: 0 0 .06em; line-height: .8; }
-  .h-drivers { list-style: none; padding: 0; margin: 28px 0 32px; display: grid; gap: 12px; }
-  .h-drivers li { display: flex; align-items: center; gap: 16px; }
-  .h-drivers strong { font-size: clamp(1.3rem, 2vw, 1.9rem); font-stretch: 120%; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; }
-  .h-drivers strong span { color: var(--steel); }
-  .plate { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--white); border: 3px solid var(--ink); font-weight: 900; font-stretch: 125%; font-style: italic; font-size: 1.6rem; line-height: 1; }
-  .h-drivers li:first-child .plate { border-color: var(--red); color: var(--red); }
-  .h-strip3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-top: clamp(48px, 6vw, 96px); }
-  .h-strip3 .pic:nth-child(2) { transform: translateY(clamp(0px, 4vw, 64px)); }
+  /* ---------- L'ENTREPRISE ---------- */
+  .hp-about { padding-top: clamp(80px, 11vw, 180px); }
+  .hp-about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
+  .hp-about__media { grid-column: 1 / span 5; position: relative; }
+  .hp-about__text { grid-column: 7 / span 6; }
+  .hp-about__stamp { position: absolute; right: -28px; bottom: 36px; display: grid; place-items: center; text-align: center; width: 132px; height: 132px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; line-height: 1.3; animation: spin 18s linear infinite; }
+  .hp-about__stamp b { display: block; font-stretch: 68%; font-weight: 900; font-size: 2.6rem; letter-spacing: 0; line-height: .9; }
+  @keyframes spin { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  .hp-about__p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--fg-dim); margin: clamp(24px, 3vw, 40px) 0 28px; max-width: 34ch; }
+  .hp-about__p strong { color: var(--cream); font-weight: 700; }
+  .hp-tl { list-style: none; padding: 0; margin: 0 0 22px; border-top: 1px solid var(--line-d); }
+  .hp-tl li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line-d); }
+  .hp-tl b { font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; color: var(--cream); min-width: 3.3ch; }
+  .hp-tl li:first-child b { color: var(--red-hi); }
+  .hp-tl span { font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; color: var(--fg-dim); }
+  .hp-about__tags { margin: 0 0 34px; font-size: .9rem; font-weight: 600; color: var(--fg-mute); }
+  .chips { list-style: none; padding: 0; margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { border: 1px solid var(--line-d); border-radius: 999px; padding: 9px 16px; font-size: .88rem; font-weight: 650; letter-spacing: 0; text-transform: none; }
   @media (max-width: 900px) {
-    .h-strip3 { grid-template-columns: 1fr 1fr; }
-    .h-strip3 .pic:nth-child(2) { transform: none; }
-    .h-strip3 .pic:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 16/9 !important; }
+    .hp-about__media, .hp-about__text { grid-column: 1 / -1; }
+    .hp-about__media { margin-right: 22px; }
+    .hp-about__stamp { right: -22px; width: 104px; height: 104px; } .hp-about__stamp b { font-size: 2rem; }
+    .hp-about__text { margin-top: 32px; }
   }
 
-  /* CARROSSERIE — tuiles photo, numéros de course */
-  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 15vw, 250px); gap: var(--g); }
-  .tile { position: relative; overflow: hidden; background: var(--ink); }
-  .tile > a { position: absolute; inset: 0; display: block; color: var(--white); text-decoration: none; }
-  .tile .pic { position: absolute; inset: 0; }
-  .tile .pic img { height: 100%; transition: transform .9s var(--ease), clip-path 1.25s var(--ease-io); }
-  .tile > a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,25,27,0) 40%, rgba(23,25,27,.85) 100%); pointer-events: none; }
-  .tile > a::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--kerb); z-index: 2; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
-  .tile > a:hover::before, .tile > a:focus-visible::before { transform: scaleX(1); }
-  .js .tile [data-mask].is-in img, .tile .pic img { transform: scale(1); }
-  .tile > a:hover .pic img { transform: scale(1.06); }
-  .tile__no { position: absolute; z-index: 2; top: 14px; left: 14px; display: grid; place-items: center; min-width: 64px; height: 52px; padding: 0 10px; background: var(--white); color: var(--ink); font-weight: 900; font-stretch: 125%; font-style: italic; font-size: 2rem; line-height: 1; letter-spacing: -0.03em; border-left: 6px solid var(--red); }
-  .tile__title { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 20px; font-weight: 800; font-stretch: 122%; font-style: italic; text-transform: uppercase; letter-spacing: -0.015em; line-height: 1; font-size: clamp(1.15rem, 1.8vw, 1.7rem); }
-  .tile--1 { grid-column: 1 / span 7; grid-row: span 2; }
-  .tile--1 .tile__no { min-width: 96px; height: 76px; font-size: 3rem; }
-  .tile--1 .tile__title { font-size: clamp(1.6rem, 3vw, 2.8rem); }
-  .tile--2 { grid-column: 8 / span 5; }
-  .tile--3 { grid-column: 8 / span 5; }
-  .tile--4 { grid-column: 1 / span 4; }
-  .tile--5 { grid-column: 5 / span 4; }
-  .tile--6 { grid-column: 9 / span 4; }
-  .tile--7 { grid-column: 1 / span 8; }
-  .tile--cta { grid-column: 9 / span 4; background: var(--red); color: var(--white); padding: clamp(18px, 2vw, 28px); display: flex; align-items: flex-end; }
-  .tile--cta ul { list-style: none; padding: 0; margin: 6px 0 20px; font-weight: 800; font-stretch: 118%; font-style: italic; text-transform: uppercase; line-height: 1.15; font-size: clamp(1rem, 1.4vw, 1.25rem); }
-  .tile--cta .mono { margin: 0; opacity: .8; }
-  .tile--cta .btn--solid:hover { --bg: var(--white); --fg: var(--ink); --bd: var(--white); }
+  /* ---------- MANIFESTE : les mots s'allument ---------- */
+  .hp-mani { padding-block: clamp(60px, 10vw, 160px) clamp(100px, 14vw, 220px); }
+  .hp-mani__text { font-size: clamp(1.7rem, 4vw, 4.6rem); line-height: 1; margin: 0; max-width: 22ch; }
+  .hp-mani__text .w { overflow: visible; }
+  .hp-mani__text .wi { opacity: calc(.16 + .84 * clamp(0, (var(--p, 0) * 2.1 - .35) * var(--n) - var(--i), 1)); transition: opacity .2s linear; }
+
+  /* ---------- À L'ATELIER ---------- */
+  .hp-reel { position: relative; }
+  .hp-reel__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3vh, 40px); }
+  .hp-reel__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; max-width: none; }
+  .hp-reel__head .lbl { color: var(--fg-dim); margin: 0; }
+  .hp-reel__title { font-size: clamp(2rem, 4.6vw, 5.4rem); margin: 0; }
+  .hp-reel__track { display: flex; gap: clamp(14px, 1.6vw, 24px); padding-inline: var(--m); width: max-content; will-change: transform; }
+  .hp-card { flex: none; width: clamp(280px, 34vw, 560px); margin: 0; }
+  .hp-card .pic { aspect-ratio: 4/3; height: auto; }
+  .hp-card:nth-child(even) .pic { aspect-ratio: 4/5; width: 78%; }
+  .hp-card { display: flex; flex-direction: column; justify-content: center; }
+  .hp-card figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; font-size: .88rem; }
+  .hp-card figcaption b { color: var(--red-hi); }
+  .hp-card figcaption em { font-style: normal; color: var(--fg-mute); font-weight: 600; letter-spacing: .08em; }
+  .hp-card--more { align-self: stretch; width: clamp(220px, 22vw, 340px); border-radius: var(--r); background: var(--red); color: #fff; text-decoration: none; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .hp-card--more .display { font-size: clamp(1.5rem, 2.3vw, 2.5rem); }
+  .hp-card--more .arrow-btn { opacity: 1; width: 64px; height: 64px; }
+  .hp-card--more:hover .arrow-btn { background: #fff; color: var(--red); transform: rotate(45deg); }
+  .hp-reel__prog { height: 2px; max-width: none; }
+  .hp-reel__prog span { display: block; height: 2px; background: var(--line-d); position: relative; }
+  .hp-reel__prog span::after { content: ''; position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--p, 0)); }
   @media (max-width: 900px) {
-    .tiles { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; }
-    .tiles > li { grid-column: 1 / -1 !important; grid-row: auto !important; height: 200px; }
-    .tiles > .tile--1 { height: 250px; }
-    .tiles > .tile--cta { height: auto; }
-    .tile__no { min-width: 48px; height: 40px; font-size: 1.5rem; top: 10px; left: 10px; }
-    .tile__title, .tile--1 .tile__title { font-size: 1.3rem; left: 14px; right: 14px; bottom: 16px; }
-    .tile--cta { grid-row: auto !important; }
+    .hp-reel { padding-block: 72px; }
+    .hp-reel__stick { position: relative; height: auto; }
+    .hp-reel__head { flex-direction: column; align-items: flex-start; }
+    .hp-reel__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; transform: none !important; }
+    .hp-reel__track::-webkit-scrollbar { display: none; }
+    .hp-card { width: 78vw; scroll-snap-align: center; }
+    .hp-card:nth-child(even) .pic { width: 100%; aspect-ratio: 4/3; }
+    .hp-card--more { width: 60vw; }
+    .hp-reel__prog { display: none; }
   }
 
-  /* PRESTIGE */
-  .h-full { position: relative; min-height: clamp(460px, 62vw, 860px); display: flex; align-items: flex-end; overflow: hidden; }
-  .h-full > .pic { position: absolute; inset: 0; }
-  .h-full > .pic img { height: 100%; }
-  .h-full__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,25,27,.88) 0%, rgba(23,25,27,.35) 55%, rgba(23,25,27,0) 100%), linear-gradient(0deg, rgba(23,25,27,.9), rgba(23,25,27,0) 45%); }
-  .h-full__text { position: relative; z-index: 4; padding-block: clamp(48px, 7vw, 120px); }
-  .h-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); padding-block: clamp(56px, 7vw, 120px) clamp(88px, 11vw, 180px); align-items: start; }
-  .h-trio__a { position: relative; display: block; color: var(--white); text-decoration: none; overflow: hidden; }
-  .h-trio__a .tile__title { font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
-  .h-trio__a:not(.h-tesla)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,25,27,0) 50%, rgba(23,25,27,.85)); pointer-events: none; }
-  .h-trio__a .pic img { transition: transform .9s var(--ease), clip-path 1.25s var(--ease-io); }
-  .h-trio__a:hover .pic img { transform: scale(1.05); }
-  .h-trio__a--low { margin-top: clamp(0px, 6vw, 96px); }
-  .h-tesla { container-type: inline-size; aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: clamp(20px, 2.4vw, 36px); background: linear-gradient(135deg, #24272a, #111213); border-top: 8px solid transparent; border-image: var(--kerb) 8; }
-  .h-tesla strong { font-size: min(clamp(2.2rem, 4vw, 4.2rem), 15cqi); line-height: .88; font-stretch: 125%; font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
-  .h-tesla .link { margin-top: 8px; align-self: flex-start; }
-  .h-tesla { position: relative; overflow: hidden; gap: 12px; }
-  .h-tesla .h-tesla__bg { order: -1; margin: calc(-1 * clamp(20px, 2.4vw, 36px)) calc(-1 * clamp(20px, 2.4vw, 36px)) auto !important; aspect-ratio: 16 / 10; clip-path: none !important; }
-  .h-tesla .h-tesla__bg img { width: 100%; height: 100%; object-fit: cover; }
-  .h-tesla strong { font-size: min(clamp(1.9rem, 3vw, 3.3rem), 13cqi); }
+  /* ---------- PRESTATIONS : liste numérotée ---------- */
+  .hp-serv { background: var(--cream); }
+  .hp-serv__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: end; margin-bottom: clamp(40px, 6vw, 90px); }
+  .hp-serv__head .lbl { grid-column: 1 / -1; margin: 0; }
+  .hp-serv__title { white-space: nowrap; grid-column: 1 / span 8; font-size: clamp(2.4rem, 7vw, 8.2rem); margin: 0; }
+  .hp-serv__title sup { font-size: .22em; color: var(--red); vertical-align: top; position: relative; top: .5em; margin-left: .2em; letter-spacing: .02em; }
+  .hp-serv__intro { grid-column: 9 / span 4; margin: 0; color: rgba(24,25,27,.68); line-height: 1.55; }
+  /* Scène collante à gauche (photo + grand numéro), liste à droite */
+  .hp-sv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px); align-items: start; }
+  .hp-sv__stage { position: sticky; top: calc(var(--header) + 3vh); }
+  .hp-sv__frame { position: relative; aspect-ratio: 4/5; max-height: calc(100svh - var(--header) - 12vh); width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
+  .hp-sv__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity .2s linear .6s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); }
+  .hp-sv__img.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); transition: opacity 0s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); z-index: 1; }
+  .hp-sv__img .pic { height: 100%; border-radius: 0; }
+  .hp-sv__img .pic img { height: 100%; }
+  .hp-sv__frame::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(20,21,23,.7), rgba(20,21,23,0) 45%); pointer-events: none; }
+  .hp-sv__num { position: absolute; z-index: 3; left: 22px; bottom: 6px; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(4.4rem, 9vw, 9rem); line-height: .85; color: var(--cream); letter-spacing: -.02em; }
+  .hp-sv__meta { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-weight: 650; font-size: .88rem; letter-spacing: 0; }
+  .hp-sv__meta b { color: var(--red); }
+  .hp-sv__bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .hp-sv__bar i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, .14)); transition: transform .6s var(--ease); }
+
+  .hp-rows { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .hp-rows > li { border-top: 1px solid var(--line); }
+  .hp-rows > li:last-child { border-bottom: 1px solid var(--line); }
+  .hp-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--g); padding: clamp(28px, 4.4vh, 52px) 0; color: var(--ink); text-decoration: none; }
+  .hp-row__img { display: none; }
+  .hp-row__n { grid-row: 1; padding-top: .7em; color: var(--red); font-weight: 650; font-size: .88rem; letter-spacing: 0; }
+  .hp-row__t { grid-column: 2; font-size: clamp(1.5rem, 2.7vw, 3rem); transition: color .5s var(--ease), transform .6s var(--ease); color: rgba(24,25,27,.22); }
+  .hp-row__d { grid-column: 2; margin-top: 14px; color: rgba(24,25,27,.62); font-size: 1rem; line-height: 1.55; max-width: 48ch; opacity: .45; transition: opacity .5s; }
+  .hp-row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); justify-self: start; }
+  .hp-row__go .arrow-btn { width: 40px; height: 40px; opacity: 1; background: var(--red); border-color: var(--red); color: #fff; }
+  .hp-rows > li.on .hp-row__t { color: var(--ink); }
+  .hp-rows > li.on .hp-row__d { opacity: 1; }
+  .hp-rows > li.on .hp-row__go { opacity: 1; transform: none; }
+  .hp-row:hover .hp-row__t { color: var(--red); transform: translateX(10px); }
+  .hp-row:hover .arrow-btn { transform: rotate(45deg); }
+  .hp-serv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 4vw, 56px); }
   @media (max-width: 900px) {
-    .h-trio { grid-template-columns: 1fr 1fr; }
-    .h-trio__a--low { margin-top: 0; }
-    .h-trio__a .tile__title { font-size: clamp(.85rem, 3.9vw, 1.3rem); left: 12px; right: 12px; bottom: 14px; }
-    .h-tesla { grid-column: 1 / -1; aspect-ratio: auto; min-height: 280px; }
+    .hp-serv__title, .hp-serv__intro { grid-column: 1 / -1; }
+    .hp-sv { grid-template-columns: 1fr; }
+    .hp-sv__stage { display: none; }
+    .hp-row { grid-template-columns: 34px minmax(0, 1fr); padding: 26px 0 30px; }
+    .hp-row__img { display: block; grid-column: 1 / -1; margin-bottom: 18px; }
+    .hp-row__img img { height: 100%; }
+    .hp-row__t { color: var(--ink); font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
+    .hp-row__d { opacity: 1; font-size: .92rem; }
+    .hp-row__go { opacity: 1; transform: none; }
   }
 
-  /* GARDIENNAGE */
-  .h-bays { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(150px, 17vw, 290px)); gap: var(--g); }
-  .h-bays .pic img { height: 100%; }
-  .h-bays .b1 { grid-column: 1 / span 8; grid-row: 1 / span 2; border-bottom-right-radius: clamp(60px, 9vw, 160px); }
-  .h-bays .b2 { grid-column: 9 / span 4; grid-row: 1; }
-  .h-bays .b3 { grid-column: 9 / span 4; grid-row: 2; }
-  .h-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(40px, 5vw, 72px) 0 0; border-top: 10px solid transparent; border-image: var(--kerb) 10; }
-  .h-figs > div { padding: 22px 20px 0 0; display: grid; gap: 4px; border-right: 1px solid var(--line); margin-right: 20px; }
-  .h-figs > div:last-child { border: 0; margin: 0; }
-  .h-figs dt { font-family: var(--f-mono); font-size: var(--fs-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--steel); order: 2; }
-  .h-figs dd { margin: 0; font-weight: 900; font-stretch: 125%; font-style: italic; font-size: clamp(2.6rem, 7vw, 6.6rem); line-height: .9; letter-spacing: -0.04em; order: 1; }
-  .h-figs > div:last-child dd { color: var(--red); }
-  .h-figs span { order: 3; font-weight: 650; font-stretch: 112%; text-transform: uppercase; font-size: .85rem; letter-spacing: .04em; }
+  /* ---------- PRESTIGE ---------- */
+  .hp-prest__hero { position: relative; min-height: clamp(520px, 92vh, 980px); display: flex; align-items: flex-end; overflow: hidden; }
+  .hp-prest__bg { position: absolute !important; inset: -8% 0; border-radius: 0; }
+  .hp-prest__bg img { height: 100%; transform: translateY(calc((var(--p, .5) - .5) * 12%)) scale(1.06); }
+  .hp-prest__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28,30,32,1) 0%, rgba(28,30,32,.35) 45%, rgba(28,30,32,.1) 100%); }
+  .hp-prest__in { position: relative; z-index: 2; padding-bottom: clamp(40px, 6vw, 90px); max-width: none; }
+  .hp-prest__title { font-size: clamp(2.2rem, 6.4vw, 7.4rem); margin: 0; max-width: 12ch; }
+  .hp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding-block: clamp(64px, 8vw, 130px) clamp(40px, 5vw, 80px); align-items: start; }
+  .hp-duo__a { display: block; color: var(--cream); text-decoration: none; }
+  .hp-duo__a--low { margin-top: clamp(0px, 9vw, 160px); }
+  .hp-duo__a .pic img { transition: transform 1.2s var(--ease); }
+  .hp-duo__a:hover .pic img { transform: scale(1.06); }
+  .hp-duo__meta { display: flex; align-items: center; gap: 18px; padding-top: 18px; }
+  .hp-duo__meta b { color: var(--red-hi); font-size: .88rem; letter-spacing: 0; }
+  .hp-duo__meta .display { font-size: clamp(1.4rem, 2.4vw, 2.5rem); flex: 1; }
+  .hp-duo__a:hover .arrow-btn, .hp-tesla:hover .arrow-btn { background: var(--red); border-color: var(--red); opacity: 1; transform: rotate(45deg); }
+  .hp-tesla { display: block; text-decoration: none; color: var(--cream); padding-bottom: clamp(80px, 11vw, 180px); max-width: var(--max); }
+  .hp-tesla__in { display: grid; grid-template-columns: 1fr 1fr; background: var(--coal-2); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-d); }
+  .hp-tesla__img { border-radius: 0; min-height: 360px; }
+  .hp-tesla__img img { height: 100%; transition: transform 1.2s var(--ease); }
+  .hp-tesla:hover .hp-tesla__img img { transform: scale(1.05); }
+  .hp-tesla__txt { padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+  .hp-tesla__txt .lbl { color: var(--fg-dim); margin: 0; }
+  .hp-tesla__t { font-size: clamp(1.8rem, 3.3vw, 3.8rem); margin: 0; }
+  .hp-tesla__since { margin: 0; color: var(--fg-dim); }
+  .hp-tesla .link { align-self: flex-start; margin-top: 8px; }
   @media (max-width: 900px) {
-    .h-bays { grid-template-rows: 260px 150px; }
-    .h-bays .b1 { grid-column: 1 / -1; grid-row: 1; }
-    .h-bays .b2 { grid-column: 1 / span 6; grid-row: 2; }
-    .h-bays .b3 { grid-column: 7 / span 6; grid-row: 2; }
-    .h-figs > div { padding-right: 8px; margin-right: 8px; }
-    .h-figs dd { font-size: clamp(1.5rem, 8vw, 2.6rem); white-space: nowrap; }
-    .h-figs dt, .h-figs span { font-size: .62rem; letter-spacing: .06em; }
+    .hp-prest__hero { min-height: 72svh; }
+    .hp-duo { grid-template-columns: 1fr; padding-top: 56px; }
+    .hp-duo__a--low { margin-top: 12px; }
+    .hp-tesla__in { grid-template-columns: 1fr; }
+    .hp-tesla__img { min-height: 0; aspect-ratio: 16/10; }
   }
 
-  /* LAVAGE — voie des stands */
-  .h-wash { overflow: hidden; }
-  .h-wash::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: repeating-linear-gradient(90deg, #fff 0 40px, transparent 40px 70px); opacity: .9; }
-  .h-wash__grid { align-items: center; row-gap: 40px; }
-  .h-wash__media { grid-column: 1 / span 5; }
-  .h-wash__media .pic { border: 10px solid var(--white); transform: rotate(-2deg); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
-  .h-wash__text { grid-column: 7 / span 6; }
-  .h-wash__price { margin: 24px 0 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-  .h-wash__price > span:first-child { font-weight: 900; font-stretch: 125%; font-style: italic; text-transform: uppercase; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; color: #ff5c6c; }
-  @media (max-width: 900px) { .h-wash__media { max-width: 360px; } }
-
-  /* LOCAUX — mosaïque */
-  .h-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(56px, 6vw, 96px); gap: var(--g); }
-  .h-mosaic .pic img { height: 100%; }
-  .h-mosaic .m2 { grid-column: 9 / span 4; grid-row: 1 / span 10; }
-  .h-mosaic .m3 { grid-column: 1 / span 8; grid-row: 1 / span 5; }
-  .h-mosaic .m4 { grid-column: 1 / span 4; grid-row: 6 / span 5; }
-  .h-mosaic .m5 { grid-column: 5 / span 4; grid-row: 6 / span 5; }
+  /* ---------- GARDIENNAGE ---------- */
+  .hp-stor { background: var(--cream); }
+  .hp-stor__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
+  .hp-stor__text { grid-column: 1 / span 6; }
+  .hp-stor__media { grid-column: 7 / span 6; position: relative; padding-bottom: 18%; }
+  .hp-stor__a { aspect-ratio: 4/3; }
+  .hp-stor__a img { height: 100%; }
+  .hp-stor__b { position: absolute !important; width: 46%; aspect-ratio: 4/3; left: -12%; bottom: 0; border: 8px solid var(--cream); border-radius: calc(var(--r) + 8px); }
+  .hp-stor__p { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.55; max-width: 44ch; margin: 28px 0 0; }
+  .hp-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
+  .hp-figs > div { padding-top: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .hp-figs dt { order: 2; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; color: rgba(24,25,27,.55); }
+  .hp-figs dd { order: 1; margin: 0; font-size: clamp(2.2rem, 4.2vw, 4.4rem); font-variant-numeric: tabular-nums; }
+  .hp-figs > div:last-child dd { color: var(--red); }
+  .hp-figs > div > span { order: 3; font-size: .82rem; color: rgba(24,25,27,.62); }
   @media (max-width: 900px) {
-    .h-mosaic { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scrollbar-width: none; }
-    .h-mosaic::-webkit-scrollbar { display: none; }
-    .h-mosaic .pic { flex: 0 0 82%; aspect-ratio: 4/5; scroll-snap-align: center; }
+    .hp-stor__text, .hp-stor__media { grid-column: 1 / -1; }
+    .hp-stor__media { margin-top: 32px; padding-bottom: 26%; }
+    .hp-stor__b { left: auto; right: -6px; width: 52%; }
+    .hp-figs dd { font-size: clamp(1.6rem, 7.6vw, 2.4rem); }
   }
 
-  /* CONTACT / ARRIVÉE */
-  .h-contact { padding-bottom: 0; }
-  .h-contact .giant { margin-bottom: clamp(40px, 5vw, 80px); }
-  .h-contact__grid { row-gap: 48px; align-items: start; padding-bottom: clamp(72px, 9vw, 140px); }
-  .h-contact__info { grid-column: 1 / span 7; }
-  .h-contact__hours { grid-column: 9 / span 4; }
-  .h-contact__phone { margin: 0 0 18px; }
-  .h-contact__phone a { text-decoration: none; font-weight: 900; font-stretch: 125%; font-style: italic; font-size: min(clamp(2.4rem, 6.4vw, 6.4rem), 13cqi); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-  .h-contact__phone a:hover { color: #ff5c6c; }
-  .h-contact address { font-style: normal; font-size: 1.1rem; color: rgba(255,255,255,.8); line-height: 1.6; }
-  .h-contact address a { color: var(--white); }
-  .h-finish { position: relative; }
-  .h-finish .wp { top: 0; }
-  .h-finish__band { height: 96px; background-size: 24px 24px; }
-  .h-finish__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 18px; color: var(--steel); }
+  /* ---------- LAVAGE ---------- */
+  .hp-wash__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
+  .hp-wash__media { grid-column: 1 / span 5; position: relative; padding-right: 14%; }
+  .hp-wash__small { position: absolute !important; right: 0; bottom: -10%; width: 40%; border: 8px solid var(--coal); border-radius: calc(var(--r) + 8px); }
+  .hp-wash__text { grid-column: 7 / span 6; }
+  .hp-wash__p { color: var(--fg-dim); font-size: 1.08rem; line-height: 1.55; max-width: 42ch; margin: 28px 0 24px; }
+  @media (max-width: 900px) {
+    .hp-wash__media, .hp-wash__text { grid-column: 1 / -1; }
+    .hp-wash__text { margin-top: 56px; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .hp-contact { background: var(--cream); }
+  .hp-contact__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); align-items: end; }
+  .hp-contact__addr { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.6; margin: 24px 0 8px; }
+  .hp-contact__addr a { color: var(--ink); }
+  .hp-contact__phone { margin: 0 0 28px; }
+  .hp-contact__phone a { text-decoration: none; font-size: clamp(2rem, 5vw, 5.2rem); color: var(--red); white-space: nowrap; transition: color .3s; }
+  .hp-contact__phone a:hover { color: var(--ink); }
+  .hp-contact__hours .hours th, .hp-contact__hours .hours td { border-color: var(--line); }
+  @media (max-width: 900px) { .hp-contact__grid { grid-template-columns: 1fr; } }
+
+  /* ---------- GRAPHISME ---------- */
+  .badge { position: absolute; z-index: 6; right: calc(var(--m) + 1vw); width: 132px; height: 132px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-decoration: none; transition: transform .6s var(--ease); }
+  .badge:hover { transform: scale(1.08); }
+  .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: rot 16s linear infinite; }
+  .badge text { font-family: var(--f-sans); font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: #fff; }
+  .badge__arr { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+
+  section[data-scrub] { overflow: clip; }
+  .bignum { position: absolute; right: -2vw; top: clamp(20px, 4vw, 60px); z-index: 0; pointer-events: none; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: 22vw; line-height: .8; letter-spacing: -.04em;
+    color: transparent; -webkit-text-stroke: 1.5px var(--line); transform: translateY(calc((var(--p, .5) - .5) * 30%)); }
+  .bg-ink .bignum { -webkit-text-stroke-color: rgba(242,239,233,.09); }
+  .hp-serv .bignum { right: auto; left: -2vw; top: auto; bottom: 2vw; }
+  .hp-about > .wrap, .hp-serv > .wrap, .hp-stor > .wrap, .hp-wash > .wrap, .hp-contact > .wrap { position: relative; z-index: 1; }
+
+
+  .hp-word { position: relative; padding-block: clamp(40px, 6vw, 90px); text-align: center; }
+  .hp-word__src { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+  .hp-word__t { margin: 0; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 18vw; line-height: .9; letter-spacing: -.04em;
+    color: var(--red); background-size: 130% auto; background-position: 50% calc(30% + var(--p, .5) * 40%); -webkit-background-clip: text; background-clip: text;
+    transform: scale(calc(.86 + var(--p, .5) * .2)); }
+  .hp-word__t.has-img { color: transparent; }
+  .hp-word__sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: clamp(16px, 2vw, 28px) 0 0; font-weight: 650; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--fg-dim); }
+  .hp-word__sub span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: middle; }
+  @media (max-width: 900px) { .hp-word__t { font-size: 19vw; background-size: 260% auto; background-position: 85% 40%; } }
+
+  .hp-word__t { color: var(--cream) !important; background: none !important; transform: none; }
 </style>

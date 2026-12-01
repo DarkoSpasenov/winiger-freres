@@ -46,6 +46,7 @@ export const images = {
   'course-438-face': { w: 1200, h: 800, alt: "Porsche 911 n° 438 aux couleurs Winiger Frères en course, vue de face (photo Sébastien Montagny / Sport-Auto.ch)" },
   'course-438-profil': { w: 1200, h: 800, alt: "Porsche 911 n° 438 aux couleurs Winiger Frères en course, vue de profil (photo Sébastien Montagny / Sport-Auto.ch)" },
   'jante-gt3': { w: 2048, h: 1536, alt: "Roue Porsche GT3 sur pneu Michelin, sur le sol à damier de l'atelier" },
+  'atelier-vue-haute': { w: 2016, h: 1512, alt: "Vue plongeante de l'atelier : une Porsche 911 jaune et une rangée de Ferrari rouges" },
   'reception-2023': { w: 2400, h: 1799, alt: "La réception de la carrosserie : comptoir rouge et anthracite, capot exposé au mur, sièges baquets" },
   'reception-9997': { w: 1024, h: 768, alt: "Comptoir de réception de la carrosserie" },
   'atelier-fb1': { w: 960, h: 540, alt: "Voitures de sport rouges dans l'atelier" },
