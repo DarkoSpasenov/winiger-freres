@@ -275,3 +275,13 @@ main h2.display.h2::after { content: none !important; }
 .cursor.is-label::before { transform: scale(8); }
 .cursor__l { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); color: #fff; font-family: var(--f-sans); font-weight: 700; font-size: 13px; letter-spacing: 0; white-space: nowrap; opacity: 0; transition: opacity .25s; }
 .cursor.is-label .cursor__l { opacity: 1; transition-delay: .1s; }
+
+/* ---------- Tracés graphiques en arrière-plan ---------- */
+.bgl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.bgl path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p, 1) * 1.9 - .15, 1)); }
+.bgl__a { stroke: var(--red); stroke-width: 1.6; opacity: .4; }
+@media (max-width: 900px) { .bgl__a { opacity: .22; } .bgl__b { opacity: .08; } }
+.bgl__b { stroke: currentColor; stroke-width: 1; opacity: .14; stroke-dasharray: .004 .007; stroke-dashoffset: 0; }
+.bgl--light .bgl__a { stroke: var(--cream); opacity: .16; }
+.bgl--dark .bgl__a { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .bgl path { stroke-dashoffset: 0; } }

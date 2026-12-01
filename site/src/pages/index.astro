@@ -4,6 +4,7 @@ import Pic from '../components/Pic.astro';
 import Btn from '../components/Btn.astro';
 import Hours from '../components/Hours.astro';
 import CarDrawing from '../components/CarDrawing.astro';
+import BgLine from '../components/BgLine.astro';
 import { company, services, storage, wash, prestigeBrands, insurers, mapsLink } from '../data/site';
 
 // Une photo réelle de l'atelier par prestation (aperçu au survol)
@@ -79,6 +80,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   <!-- ========== L'ENTREPRISE ========== -->
   <section class="section bg-ink hp-about" data-scrub id="entreprise" aria-labelledby="hp-about-title">
+    <BgLine v={1} />
     <span class="bignum" aria-hidden="true">02</span>
     <div class="wrap hp-about__grid">
       <div class="hp-about__media">
@@ -132,6 +134,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   <!-- ========== PRESTATIONS ========== -->
   <section class="section hp-serv" data-scrub id="carrosserie" aria-labelledby="hp-serv-title">
+    <BgLine v={2} />
     <span class="bignum" aria-hidden="true">03</span>
     <div class="wrap">
       <div class="hp-serv__head">
@@ -151,18 +154,16 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
           {services.map((sv, i) => (
             <li data-sv-row={i} class:list={[i === 0 && 'on']}>
               <a href={`/carrosserie/#${sv.id}`} class="hp-row">
-                <Pic name={rowImg[sv.id] as any} class="hp-row__img" ratio="16/10" sizes="(max-width: 900px) 90vw, 1px" alt="" mask={false} />
                 <span class="hp-row__n">{String(i + 1).padStart(2, '0')}</span>
                 <span class="hp-row__t display">{sv.title}</span>
-                <span class="hp-row__d">{sv.text}</span>
-                <span class="hp-row__go">En savoir plus <span class="arrow-btn" set:html={arrow}></span></span>
+                <span class="arrow-btn" set:html={arrow}></span>
               </a>
             </li>
           ))}
         </ol>
       </div>
       <div class="hp-serv__cta" data-rv>
-        <Btn href="/carrosserie/" variant="solid">Toutes les prestations</Btn>
+        <Btn href="/carrosserie/" variant="red">Voir le détail des prestations</Btn>
         <Btn href="/contact/">Demander un devis</Btn>
       </div>
     </div>
@@ -229,6 +230,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   <!-- ========== GARDIENNAGE ========== -->
   <section class="section hp-stor" data-scrub id="gardiennage" aria-labelledby="hp-stor-title">
+    <BgLine v={3} />
     <span class="bignum" aria-hidden="true">05</span>
     <div class="wrap hp-stor__grid">
       <div class="hp-stor__text">
@@ -251,6 +253,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   <!-- ========== LAVAGE ========== -->
   <section class="section bg-ink hp-wash" data-scrub id="lavage" aria-labelledby="hp-wash-title">
+    <BgLine v={4} />
     <span class="bignum" aria-hidden="true">06</span>
     <div class="wrap hp-wash__grid">
       <div class="hp-wash__media">
@@ -274,6 +277,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
   <!-- ========== CONTACT ========== -->
   <section class="section hp-contact" data-scrub id="contact" aria-labelledby="hp-contact-title">
+    <BgLine v={2} />
     <span class="bignum" aria-hidden="true">07</span>
     <div class="wrap hp-contact__grid">
       <div>
@@ -421,7 +425,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   /* Scène collante à gauche (photo + grand numéro), liste à droite */
   .hp-sv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px); align-items: start; }
   .hp-sv__stage { position: sticky; top: calc(var(--header) + 3vh); }
-  .hp-sv__frame { position: relative; aspect-ratio: 4/5; max-height: calc(100svh - var(--header) - 12vh); width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
+  .hp-sv__frame { position: relative; aspect-ratio: 1/1; max-height: calc(100svh - var(--header) - 12vh); width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
   .hp-sv__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity .2s linear .6s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); }
   .hp-sv__img.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); transition: opacity 0s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); z-index: 1; }
   .hp-sv__img .pic { height: 100%; border-radius: 0; }
@@ -436,29 +440,22 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-rows { list-style: none; margin: 0; padding: 0; counter-reset: none; }
   .hp-rows > li { border-top: 1px solid var(--line); }
   .hp-rows > li:last-child { border-bottom: 1px solid var(--line); }
-  .hp-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--g); padding: clamp(28px, 4.4vh, 52px) 0; color: var(--ink); text-decoration: none; }
-  .hp-row__img { display: none; }
-  .hp-row__n { grid-row: 1; padding-top: .7em; color: var(--red); font-weight: 650; font-size: .88rem; letter-spacing: 0; }
-  .hp-row__t { grid-column: 2; font-size: clamp(1.5rem, 2.7vw, 3rem); transition: color .5s var(--ease), transform .6s var(--ease); color: rgba(24,25,27,.22); }
-  .hp-row__d { grid-column: 2; margin-top: 14px; color: rgba(24,25,27,.62); font-size: 1rem; line-height: 1.55; max-width: 48ch; opacity: .45; transition: opacity .5s; }
-  .hp-row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); justify-self: start; }
-  .hp-row__go .arrow-btn { width: 40px; height: 40px; opacity: 1; background: var(--red); border-color: var(--red); color: #fff; }
+  .hp-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; column-gap: 18px; padding: clamp(16px, 2.2vh, 24px) 0; color: var(--ink); text-decoration: none; }
+  .hp-row__n { color: var(--red); font-weight: 650; font-size: .88rem; }
+  .hp-row__t { font-size: clamp(1.25rem, 2.1vw, 2.2rem); color: rgba(24,25,27,.3); transition: color .4s var(--ease), transform .5s var(--ease); }
+  .hp-row .arrow-btn { width: 40px; height: 40px; border-color: var(--line); color: var(--ink); transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease); }
   .hp-rows > li.on .hp-row__t { color: var(--ink); }
-  .hp-rows > li.on .hp-row__d { opacity: 1; }
-  .hp-rows > li.on .hp-row__go { opacity: 1; transform: none; }
-  .hp-row:hover .hp-row__t { color: var(--red); transform: translateX(10px); }
+  .hp-rows > li.on .arrow-btn, .hp-row:hover .arrow-btn { background: var(--red); border-color: var(--red); color: #fff; }
+  .hp-row:hover .hp-row__t { color: var(--red); transform: translateX(8px); }
   .hp-row:hover .arrow-btn { transform: rotate(45deg); }
   .hp-serv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 4vw, 56px); }
   @media (max-width: 900px) {
     .hp-serv__title, .hp-serv__intro { grid-column: 1 / -1; }
     .hp-sv { grid-template-columns: 1fr; }
     .hp-sv__stage { display: none; }
-    .hp-row { grid-template-columns: 34px minmax(0, 1fr); padding: 26px 0 30px; }
-    .hp-row__img { display: block; grid-column: 1 / -1; margin-bottom: 18px; }
-    .hp-row__img img { height: 100%; }
-    .hp-row__t { color: var(--ink); font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
-    .hp-row__d { opacity: 1; font-size: .92rem; }
-    .hp-row__go { opacity: 1; transform: none; }
+    .hp-row { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 12px; padding: 15px 0; }
+    .hp-row__t { color: var(--ink); font-size: clamp(1.05rem, 4.8vw, 1.4rem); }
+    .hp-row .arrow-btn { width: 34px; height: 34px; }
   }
 
   /* ---------- PRESTIGE ---------- */
@@ -547,7 +544,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .badge__arr { font-size: 1.8rem; font-weight: 700; line-height: 1; }
   @keyframes rot { to { transform: rotate(360deg); } }
 
-  section[data-scrub] { overflow: clip; }
+  section[data-scrub] { overflow: clip; position: relative; }
   .bignum { position: absolute; right: -2vw; top: clamp(20px, 4vw, 60px); z-index: 0; pointer-events: none; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: 22vw; line-height: .8; letter-spacing: -.04em;
     color: transparent; -webkit-text-stroke: 1.5px var(--line); transform: translateY(calc((var(--p, .5) - .5) * 30%)); }
   .bg-ink .bignum { -webkit-text-stroke-color: rgba(242,239,233,.09); }
