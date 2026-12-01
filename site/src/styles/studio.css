@@ -285,3 +285,17 @@ main h2.display.h2::after { content: none !important; }
 .bgl--light .bgl__a { stroke: var(--cream); opacity: .16; }
 .bgl--dark .bgl__a { opacity: .35; }
 @media (prefers-reduced-motion: reduce) { .bgl path { stroke-dashoffset: 0; } }
+
+/* ---------- Bas de page compact sur téléphone ---------- */
+@media (max-width: 900px) {
+  .f-cta { padding-block: 64px 48px; }
+  .site-footer .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-block: 40px 28px; }
+  .site-footer .footer-col { grid-column: auto !important; }
+  .site-footer .footer-brand, .site-footer .footer-col--wide { grid-column: 1 / -1 !important; }
+  .site-footer .footer-col ul { font-size: .9rem; gap: 6px; }
+  .site-footer .footer-col h2 { margin-bottom: 10px; }
+  .site-footer .footer-brand p { display: none; }
+  .site-footer .footer-col--wide .bg-ink { display: none; }
+  .site-footer .footer-col--wide ul { margin-bottom: 0 !important; }
+  .footer-bottom { gap: 10px 18px; }
+}

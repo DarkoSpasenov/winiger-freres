@@ -350,6 +350,13 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-hero__intro { font-size: .95rem; }
     .hp-hero .badge { display: none; }
   }
+  /* au doigt : photo fixe, sans parallaxe ni zoom (évite les sauts sur iPhone) */
+  @media (pointer: coarse) {
+    .hp-hero__frame { transform: none; }
+    .hp-hero__frame .sl .pic img { animation: none; scale: 1; }
+    html.js:not(.is-ready) .hp-hero__img img { scale: 1; }
+    .hp-hero__in { transform: none; opacity: 1; }
+  }
 
   /* ---------- ASSURANCES PARTENAIRES ---------- */
   .hp-ins { background: var(--cream); color: var(--ink); padding-top: clamp(20px, 3vw, 40px); }
