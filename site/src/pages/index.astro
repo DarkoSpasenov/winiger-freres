@@ -288,7 +288,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-hero__frame .sl.was { z-index: 1; clip-path: inset(0); }
   .hp-hero__frame .sl.on { z-index: 2; clip-path: inset(0); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1); }
   .hp-hero__img { position: absolute !important; inset: 0; border-radius: 0; }
-  .hp-hero__img img { height: 100%; filter: contrast(1.08) saturate(1.06); }
+  .hp-hero__img img { height: 100%; }
   .hp-hero__frame .sl .pic img { animation: kb 7.5s linear both; animation-play-state: paused; }
   .hp-hero__frame .sl.on .pic img, .hp-hero__frame .sl.was .pic img { animation-play-state: running; }
   @keyframes kb { from { scale: 1.12; } to { scale: 1.02; } }
@@ -379,7 +379,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-reel { padding-block: 72px; }
     .hp-reel__stick { position: relative; height: auto; }
     .hp-reel__head { flex-direction: column; align-items: flex-start; }
-    .hp-reel__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; transform: none !important; }
+    .hp-reel__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; transform: none !important; }
     .hp-reel__track::-webkit-scrollbar { display: none; }
     .hp-card { width: 78vw; scroll-snap-align: center; }
     .hp-card:nth-child(even) .pic { width: 100%; aspect-ratio: 4/3; }

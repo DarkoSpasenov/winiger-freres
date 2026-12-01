@@ -107,7 +107,7 @@ function initWords() {
 }
 
 // ---------- Boucle de défilement ----------
-type Scrub = { el: HTMLElement; mode: string };
+type Scrub = { el: HTMLElement; mode: string; last?: string };
 function initScrub() {
   const items: Scrub[] = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]')).map((el) => ({ el, mode: el.dataset.scrub || 'through' }));
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-htrack]'));
@@ -139,11 +139,13 @@ function initScrub() {
     if (!reduce) {
       for (const s of items) {
         const r = s.el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) continue;                          // hors écran : rien à recalculer
         let p: number;
         if (s.mode === 'pin') p = -r.top / Math.max(1, r.height - vh);          // section épinglée
         else if (s.mode === 'top') p = -r.top / Math.max(1, r.height);           // part du haut de page
         else p = (vh - r.top) / (vh + r.height);                                  // traverse l'écran
-        s.el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(4));
+        const v = Math.max(0, Math.min(1, p)).toFixed(3);
+        if (s.last !== v) { s.last = v; s.el.style.setProperty('--p', v); }
       }
       for (const t of tracks) {
         const sec = t.closest<HTMLElement>('[data-hsec]'); if (!sec || !sec.dataset.extra) { t.style.transform = ''; continue; }
@@ -152,7 +154,8 @@ function initScrub() {
         t.style.transform = `translate3d(${-extra * p}px,0,0)`;
         sec.style.setProperty('--p', p.toFixed(4));
       }
-      anims.forEach((a) => { a.playbackRate = dir * (1 + vel / 6); });
+      // au doigt (iPhone), le rebond inverse le sens sans arrêt : bandeaux à vitesse fixe
+      if (finePointer) anims.forEach((a) => { a.playbackRate = dir * (1 + vel / 6); });
     }
     if (header) {
       const past = heroEnd ? heroEnd.getBoundingClientRect().bottom < 80 : y > 40;
