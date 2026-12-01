@@ -29,10 +29,6 @@ const reel = [
 ] as const;
 const heroSlides = [
   { img: 'atelier-vue-haute', cap: "L'atelier vu d'en haut · Grolley", pos: '52% 62%' },
-  { img: 'course-438-profil', cap: 'En course, n° 438 · Photo Sébastien Montagny / Sport-Auto.ch', pos: '40% 50%' },
-  { img: 'atelier-fb1', cap: "Ferrari à l'atelier", pos: '35% 55%' },
-  { img: 'course-9851', cap: 'Carrossiers au travail', pos: '55% 50%' },
-  { img: 'ferrari-6215', cap: 'Ferrari · détail de roue', pos: '45% 50%' },
 ];
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 ---
@@ -48,11 +44,11 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
         <div class={`sl${k === 0 ? ' on' : ''}`} data-cap={h.cap}><Pic name={h.img as any} class="hp-hero__img" sizes="100vw" priority={k === 0} mask={false} position={h.pos} /></div>
       ))}
       <div class="hp-hero__shade" aria-hidden="true"></div>
-      <div class="wrap hp-hero__sl" aria-hidden="true">
+      {heroSlides.length > 1 && <div class="wrap hp-hero__sl" aria-hidden="true">
         <span class="hp-hero__cnt"><b data-sl-n>01</b> / {String(heroSlides.length).padStart(2, '0')}</span>
         <span class="hp-hero__cap" data-sl-cap>{heroSlides[0].cap}</span>
         <span class="hp-hero__segs">{heroSlides.map(() => <i></i>)}</span>
-      </div>
+      </div>}
     </div>
     <div class="wrap hp-hero__in">
       <p class="lbl hp-hero__meta" data-rv>Carrosserie à Grolley depuis {company.founded}</p>
