@@ -27,6 +27,12 @@ const reel = [
   { img: 'gt3-enseigne', t: 'Sport', d: 'Porsche 911 GT3' },
   { img: 'reception-2023', t: 'La réception', d: 'Accueil des clients' },
 ] as const;
+const heroSlides = [
+  { img: 'gt3-enseigne', cap: 'Porsche 911 GT3 · devant l\'atelier', pos: '50% 60%' },
+  { img: 'huracan-cabine', cap: 'Cabine de peinture · Huracán', pos: '50% 55%' },
+  { img: 'resto-911-caisse', cap: 'Restauration · Porsche 911', pos: '50% 55%' },
+  { img: 'atelier-fb2', cap: "L'atelier", pos: '50% 50%' },
+];
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 ---
 <Base
@@ -43,7 +49,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
           <p class="lbl hp-coord">46°50′ N · 7°04′ E</p>
         </div>
         <h1 id="hp-title" class="display hp-hero__title" data-split>
-          La précision <em>pour</em> passion
+          <span class="hp-l1">La précision <span class="hp-pill" aria-hidden="true"><Pic name="ferrari-6215" sizes="240px" priority mask={false} alt="" position="50% 45%" /></span></span>
+          <span class="hp-l2"><span class="hp-side" aria-hidden="true">Carrosserie<br />toutes marques</span><em>pour</em> passion</span>
         </h1>
       </div>
       <a class="badge" href="#entreprise" aria-label="Descendre vers l'entreprise">
@@ -51,10 +58,20 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
           <text><textPath href="#bdg" textLength="462" lengthAdjust="spacing">Carrosserie de Grolley · Depuis 2004 · </textPath></text></svg>
         <span class="badge__arr" aria-hidden="true">↓</span>
       </a>
-      <div class="hp-hero__frame">
-        <Pic name="ext-008" class="hp-hero__img hp-hero__img--wide" sizes="100vw" priority mask={false} position="50% 78%" />
-        <Pic name="ext-009" class="hp-hero__img hp-hero__img--tall" sizes="100vw" priority mask={false} position="50% 92%" />
+      <div class="hp-hero__frame" data-slides>
+        <div class="sl on" data-cap="Le bâtiment · Grolley">
+          <Pic name="ext-008" class="hp-hero__img hp-hero__img--wide" sizes="100vw" priority mask={false} position="50% 78%" />
+          <Pic name="ext-009" class="hp-hero__img hp-hero__img--tall" sizes="100vw" priority mask={false} position="50% 92%" />
+        </div>
+        {heroSlides.map((h) => (
+          <div class="sl" data-cap={h.cap}><Pic name={h.img as any} class="hp-hero__img" sizes="100vw" mask={false} position={h.pos} /></div>
+        ))}
         <div class="hp-hero__shade" aria-hidden="true"></div>
+        <div class="hp-hero__sl" aria-hidden="true">
+          <span class="hp-hero__cnt"><b data-sl-n>01</b> / {String(heroSlides.length + 1).padStart(2, '0')}</span>
+          <span class="hp-hero__cap" data-sl-cap>Le bâtiment · Grolley</span>
+          <span class="hp-hero__segs">{[0, ...heroSlides].map(() => <i></i>)}</span>
+        </div>
       </div>
       <div class="wrap hp-hero__bar">
         <p class="hp-hero__intro">Carrosserie toutes marques, prestige &amp; collection, gardiennage et station de lavage à Grolley, canton de Fribourg.</p>
@@ -134,21 +151,28 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
         <h2 id="hp-serv-title" class="display hp-serv__title" data-split>Prestations<sup>({String(services.length).padStart(2, '0')})</sup></h2>
         <p class="hp-serv__intro" data-rv>Toutes marques, tous travaux. Devis gratuits, voitures de remplacement et accompagnement dans la gestion des sinistres.</p>
       </div>
-      <ol class="hp-rows" data-preview-list>
-        {services.map((s, i) => (
-          <li data-rv>
-            <a href={`/carrosserie/#${s.id}`} class="hp-row" data-pv-key={s.id}>
-              <span class="hp-row__n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="hp-row__t display">{s.title}</span>
-              <span class="hp-row__d">{s.text}</span>
-              <span class="arrow-btn" set:html={arrow}></span>
-            </a>
-          </li>
-        ))}
-        <div class="pv" aria-hidden="true">
-          {services.map((s) => <div class="pv__i" data-pv={s.id}><Pic name={rowImg[s.id] as any} sizes="380px" alt="" mask={false} /></div>)}
+      <div class="hp-sv" data-sv>
+        <div class="hp-sv__stage" aria-hidden="true">
+          <div class="hp-sv__frame">
+            {services.map((sv, i) => <div class:list={['hp-sv__img', i === 0 && 'on']} data-sv-img={i}><Pic name={rowImg[sv.id] as any} sizes="(min-width: 901px) 40vw, 1px" alt="" mask={false} /></div>)}
+            <span class="hp-sv__num" data-sv-num>01</span>
+          </div>
+          <div class="hp-sv__meta"><span class="hp-sv__bar"><i data-sv-bar></i></span><span><b data-sv-cur>01</b> / {String(services.length).padStart(2, '0')}</span></div>
         </div>
-      </ol>
+        <ol class="hp-rows">
+          {services.map((sv, i) => (
+            <li data-sv-row={i} class:list={[i === 0 && 'on']}>
+              <a href={`/carrosserie/#${sv.id}`} class="hp-row">
+                <Pic name={rowImg[sv.id] as any} class="hp-row__img" ratio="16/10" sizes="(max-width: 900px) 90vw, 1px" alt="" mask={false} />
+                <span class="hp-row__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="hp-row__t display">{sv.title}</span>
+                <span class="hp-row__d">{sv.text}</span>
+                <span class="hp-row__go">En savoir plus <span class="arrow-btn" set:html={arrow}></span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
       <div class="hp-serv__cta" data-rv>
         <Btn href="/carrosserie/" variant="solid">Toutes les prestations</Btn>
         <Btn href="/contact/">Demander un devis</Btn>
@@ -271,13 +295,37 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
 <style is:global>
   /* ---------- HERO : titre géant, la photo s'ouvre en plein écran au défilement ---------- */
-  .hp-hero { position: relative; height: 210svh; background: var(--coal); color: var(--cream); --q: min(1, calc(var(--p, 0) * 1.6)); }
+  .hp-hero { --tsz: min(10.4vw, 17vh); --top: calc(var(--header) + 3vh + 1.6vh + 26px + var(--tsz) * 1.64 + 2.4vh); position: relative; height: 210svh; background: var(--coal); color: var(--cream); --q: min(1, calc(var(--p, 0) * 1.6)); }
   .hp-hero__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .hp-hero__top { --tsz: min(8.2vw, 22vh); padding-top: calc(var(--header) + 3vh); position: relative; z-index: 1; max-width: none; transform: translateY(calc(var(--q) * -12vh)); opacity: calc(1 - var(--q) * 1.4); }
+  .hp-hero__top { padding-top: calc(var(--header) + 3vh); position: relative; z-index: 1; max-width: none; transform: translateY(calc(var(--q) * -12vh)); opacity: calc(1 - var(--q) * 1.4); }
   .hp-hero__top .lbl { color: var(--fg-dim); margin-bottom: 1.6vh; }
-  .hp-hero__title { font-size: var(--tsz); line-height: .8; margin: 0; white-space: nowrap; letter-spacing: -.015em; }
+  .hp-hero__title { font-size: var(--tsz); line-height: .82; margin: 0; letter-spacing: -.015em; display: flex; flex-direction: column; }
+  .hp-l1, .hp-l2 { display: flex; align-items: center; white-space: nowrap; gap: .24em; }
+  .hp-l2 { justify-content: flex-end; gap: .3em; }
+  .hp-pill { display: inline-block; width: 1.9em; height: .7em; border-radius: 999px; overflow: hidden; vertical-align: middle; transform: translateY(-.04em); clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 1.2s var(--ease-io) .5s; }
+  html.is-ready .hp-pill, html:not(.js) .hp-pill { clip-path: inset(0 0 0 0 round 999px); }
+  .hp-pill .pic { width: 100%; height: 100%; border-radius: 0; }
+  .hp-pill .pic img { height: 100%; }
+  .hp-side { margin-right: auto; align-self: center; font-family: var(--f-sans); font-stretch: 100%; font-weight: 750; font-size: 11px; line-height: 1.6; letter-spacing: .26em; color: var(--fg-dim); padding-left: 2px; border-left: 2px solid var(--red); padding-left: 14px; text-transform: uppercase; }
+
+  /* Diaporama du cadre photo */
+  .hp-hero__frame .sl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .hp-hero__frame .sl.on { opacity: 1; }
+  .hp-hero__frame .sl .pic img { animation: kb 7s linear both; animation-play-state: paused; }
+  .hp-hero__frame .sl.on .pic img { animation-play-state: running; }
+  @keyframes kb { from { scale: 1.08; } to { scale: 1; } }
+  .hp-hero__sl { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: clamp(16px, 2vw, 26px) clamp(18px, 2.2vw, 30px); font-weight: 800; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(242,239,233,.85); background: linear-gradient(180deg, rgba(20,21,23,.45), rgba(20,21,23,0)); }
+  .hp-hero__cnt b { color: #fff; }
+  .hp-hero__cap { flex: 1; }
+  .hp-hero__segs { display: flex; gap: 6px; }
+  .hp-hero__segs i { width: 34px; height: 2px; background: rgba(242,239,233,.3); position: relative; overflow: hidden; }
+  .hp-hero__segs i::after { content: ''; position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: left; }
+  .hp-hero__segs i.done::after { transform: scaleX(1); }
+  .hp-hero__segs i.cur::after { animation: seg 5.5s linear forwards; }
+  @keyframes seg { to { transform: scaleX(1); } }
+  @media (max-width: 900px) { .hp-hero__segs { display: none; } .hp-hero__sl { font-size: 9.5px; } }
   .hp-hero__frame { position: absolute; z-index: 2; overflow: hidden;
-    top: calc((var(--header) + 3vh + 2.4vh + 30px + min(8.2vw, 22vh) * .8) * (1 - var(--q)));
+    top: calc(var(--top) * (1 - var(--q)));
     left: calc(var(--m) * (1 - var(--q))); right: calc(var(--m) * (1 - var(--q)));
     bottom: calc(2.4vh * (1 - var(--q)));
     border-radius: calc(var(--r-lg) * (1 - var(--q))); }
@@ -293,7 +341,11 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-hero { height: auto; }
     .hp-hero__stick { position: relative; height: auto; overflow: visible; }
     .hp-hero__top { transform: none !important; opacity: 1 !important; padding-top: calc(var(--header) + 14px); }
-    .hp-hero__title { font-size: 15.6vw; white-space: normal; }
+    .hp-hero__title { font-size: 14vw; }
+    .hp-l1, .hp-l2 { white-space: normal; flex-wrap: wrap; }
+    .hp-l2 { justify-content: flex-start; }
+    .hp-side { display: none; }
+    .hp-pill { display: none; }
     .hp-hero__frame { position: relative; inset: auto; margin: 16px var(--m) 0; border-radius: var(--r); aspect-ratio: 4/5; }
     .hp-hero__img--wide { display: none; }
     .hp-hero__img--tall { display: block; }
@@ -368,27 +420,47 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-serv__title { white-space: nowrap; grid-column: 1 / span 8; font-size: clamp(3rem, 11vw, 13rem); margin: 0; }
   .hp-serv__title sup { font-size: .22em; color: var(--red); vertical-align: top; position: relative; top: .5em; margin-left: .2em; letter-spacing: .02em; }
   .hp-serv__intro { grid-column: 9 / span 4; margin: 0; color: rgba(24,25,27,.68); line-height: 1.55; }
-  .hp-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); position: relative; }
-  .hp-rows > li { border-bottom: 1px solid var(--line); }
-  .hp-row { display: grid; grid-template-columns: 70px minmax(0, 1.3fr) minmax(0, 1fr) 52px; gap: var(--g); align-items: center; padding: clamp(18px, 2.2vw, 30px) 0; color: var(--ink); text-decoration: none; position: relative; }
-  .hp-row__n { color: var(--red); font-weight: 800; font-size: .74rem; letter-spacing: .14em; }
-  .hp-row__t { font-size: clamp(1.7rem, 3.4vw, 3.6rem); transition: transform .6s var(--ease), color .3s; }
-  .hp-row__d { color: rgba(24,25,27,.62); font-size: .92rem; line-height: 1.5; max-width: 46ch; }
-  .hp-row:hover .hp-row__t { transform: translateX(14px); color: var(--red); }
-  .hp-row:hover .arrow-btn { background: var(--red); border-color: var(--red); color: #fff; opacity: 1; transform: rotate(45deg); }
-  .pv { position: absolute; left: 0; top: 0; width: 320px; aspect-ratio: 4/3; pointer-events: none; z-index: 5; opacity: 0; scale: .6; transition: opacity .35s var(--ease), scale .5s var(--ease); }
-  .pv.on { opacity: 1; scale: 1; }
-  .pv__i { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
-  .pv__i.on { opacity: 1; }
-  .pv .pic { height: 100%; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
-  .pv .pic img { height: 100%; }
+  /* Scène collante à gauche (photo + grand numéro), liste à droite */
+  .hp-sv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px); align-items: start; }
+  .hp-sv__stage { position: sticky; top: calc(var(--header) + 3vh); }
+  .hp-sv__frame { position: relative; aspect-ratio: 4/5; max-height: calc(100svh - var(--header) - 12vh); width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
+  .hp-sv__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity .2s linear .6s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); }
+  .hp-sv__img.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); transition: opacity 0s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); z-index: 1; }
+  .hp-sv__img .pic { height: 100%; border-radius: 0; }
+  .hp-sv__img .pic img { height: 100%; }
+  .hp-sv__frame::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(20,21,23,.7), rgba(20,21,23,0) 45%); pointer-events: none; }
+  .hp-sv__num { position: absolute; z-index: 3; left: 22px; bottom: 6px; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; font-size: clamp(7rem, 15vw, 15rem); line-height: .78; color: var(--cream); letter-spacing: -.02em; }
+  .hp-sv__meta { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-weight: 800; font-size: .72rem; letter-spacing: .16em; }
+  .hp-sv__meta b { color: var(--red); }
+  .hp-sv__bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .hp-sv__bar i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, .14)); transition: transform .6s var(--ease); }
+
+  .hp-rows { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .hp-rows > li { border-top: 1px solid var(--line); }
+  .hp-rows > li:last-child { border-bottom: 1px solid var(--line); }
+  .hp-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--g); padding: clamp(28px, 4.4vh, 52px) 0; color: var(--ink); text-decoration: none; }
+  .hp-row__img { display: none; }
+  .hp-row__n { grid-row: 1; padding-top: .7em; color: var(--red); font-weight: 800; font-size: .74rem; letter-spacing: .14em; }
+  .hp-row__t { grid-column: 2; font-size: clamp(2rem, 4.2vw, 4.6rem); transition: color .5s var(--ease), transform .6s var(--ease); color: rgba(24,25,27,.22); }
+  .hp-row__d { grid-column: 2; margin-top: 14px; color: rgba(24,25,27,.62); font-size: 1rem; line-height: 1.55; max-width: 48ch; opacity: .45; transition: opacity .5s; }
+  .hp-row__go { grid-column: 2; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font-weight: 800; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); justify-self: start; }
+  .hp-row__go .arrow-btn { width: 40px; height: 40px; opacity: 1; background: var(--red); border-color: var(--red); color: #fff; }
+  .hp-rows > li.on .hp-row__t { color: var(--ink); }
+  .hp-rows > li.on .hp-row__d { opacity: 1; }
+  .hp-rows > li.on .hp-row__go { opacity: 1; transform: none; }
+  .hp-row:hover .hp-row__t { color: var(--red); transform: translateX(10px); }
+  .hp-row:hover .arrow-btn { transform: rotate(45deg); }
   .hp-serv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 4vw, 56px); }
   @media (max-width: 900px) {
     .hp-serv__title, .hp-serv__intro { grid-column: 1 / -1; }
-    .hp-row { grid-template-columns: 40px minmax(0, 1fr) 44px; row-gap: 8px; }
-    .hp-row__d { grid-column: 2 / 3; grid-row: 2; font-size: .86rem; }
-    .hp-row .arrow-btn { width: 44px; height: 44px; grid-row: 1; grid-column: 3; }
-    .pv { display: none; }
+    .hp-sv { grid-template-columns: 1fr; }
+    .hp-sv__stage { display: none; }
+    .hp-row { grid-template-columns: 34px minmax(0, 1fr); padding: 26px 0 30px; }
+    .hp-row__img { display: block; grid-column: 1 / -1; margin-bottom: 18px; }
+    .hp-row__img img { height: 100%; }
+    .hp-row__t { color: var(--ink); font-size: clamp(1.9rem, 9vw, 2.6rem); }
+    .hp-row__d { opacity: 1; font-size: .92rem; }
+    .hp-row__go { opacity: 1; transform: none; }
   }
 
   /* ---------- PRESTIGE ---------- */
@@ -473,7 +545,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-hero__meta { display: flex; justify-content: space-between; gap: 20px; }
   .hp-coord { font-variant-numeric: tabular-nums; }
   .hp-coord::after { content: none; }
-  .badge { position: absolute; z-index: 4; right: calc(var(--m) + 2vw); top: calc(var(--header) + 3vh + 2.4vh + 30px + min(8.2vw, 22vh) * .8 + 28px); width: 144px; height: 144px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-decoration: none; opacity: calc(1 - var(--q) * 2.5); transition: transform .6s var(--ease); }
+  .badge { position: absolute; z-index: 4; right: calc(var(--m) + 2vw); top: calc(var(--top) + 84px); width: 144px; height: 144px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-decoration: none; opacity: calc(1 - var(--q) * 2.5); transition: transform .6s var(--ease); }
   .badge:hover { transform: scale(1.08); }
   .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: rot 16s linear infinite; }
   .badge text { font-family: var(--f-sans); font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: #fff; }

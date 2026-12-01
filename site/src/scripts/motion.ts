@@ -238,7 +238,60 @@ function initCursor() {
   loop();
 }
 
+// ---------- Diaporama du haut de page ----------
+function initSlides() {
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((box) => {
+    const sl = Array.from(box.querySelectorAll<HTMLElement>('.sl'));
+    const segs = Array.from(box.querySelectorAll<HTMLElement>('.hp-hero__segs i'));
+    const n = box.querySelector<HTMLElement>('[data-sl-n]'); const cap = box.querySelector<HTMLElement>('[data-sl-cap]');
+    if (sl.length < 2) return;
+    let i = 0;
+    const show = (k: number) => {
+      sl[i].classList.remove('on'); i = k % sl.length; sl[i].classList.add('on');
+      // relance le zoom lent
+      sl[i].querySelectorAll('img').forEach((im) => { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; });
+      segs.forEach((s, j) => { s.classList.toggle('done', j < i); s.classList.remove('cur'); });
+      if (segs[i]) { void segs[i].offsetWidth; segs[i].classList.add('cur'); }
+      if (n) n.textContent = String(i + 1).padStart(2, '0');
+      if (cap) cap.textContent = sl[i].dataset.cap || '';
+    };
+    segs[0]?.classList.add('cur');
+    if (reduce) return;
+    // les images suivantes se chargent après le premier affichage
+    sl.slice(1).forEach((s) => s.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; }));
+    setInterval(() => { if (!document.hidden) show(i + 1); }, 5500);
+  });
+}
+
+// ---------- Prestations : la ligne au centre de l'écran pilote la scène ----------
+function initServiceStage() {
+  document.querySelectorAll<HTMLElement>('[data-sv]').forEach((root) => {
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-sv-row]'));
+    const imgs = Array.from(root.querySelectorAll<HTMLElement>('[data-sv-img]'));
+    const num = root.querySelector<HTMLElement>('[data-sv-num]'); const cur = root.querySelector<HTMLElement>('[data-sv-cur]');
+    const bar = root.querySelector<HTMLElement>('[data-sv-bar]');
+    let active = -1;
+    const set = (k: number) => {
+      if (k === active) return; active = k;
+      rows.forEach((r, j) => r.classList.toggle('on', j === k));
+      imgs.forEach((m, j) => m.classList.toggle('on', j === k));
+      const t = String(k + 1).padStart(2, '0');
+      if (num) num.textContent = t; if (cur) cur.textContent = t;
+      bar?.style.setProperty('--k', String((k + 1) / rows.length));
+    };
+    const tick = () => {
+      const mid = window.innerHeight * 0.5; let best = 0, bd = Infinity;
+      rows.forEach((r, j) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = j; } });
+      set(best);
+    };
+    window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', tick); tick();
+    rows.forEach((r, j) => r.addEventListener('mouseenter', () => set(j)));
+  });
+}
+
 export function initMotion() {
+  initSlides();
+  initServiceStage();
   initFill();
   initCursor();
   initLoader();
