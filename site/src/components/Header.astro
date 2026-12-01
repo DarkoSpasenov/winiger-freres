@@ -25,14 +25,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 <div class="mnav" id="mnav">
   <nav aria-label="Navigation mobile">
     <ol>
-      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}><span>00</span>Départ</a></li>
+      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}><span>00</span>Accueil</a></li>
       {nav.map((n) => (
         <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}><span>{n.sector}</span>{n.label}</a></li>
       ))}
     </ol>
   </nav>
   <div class="mnav__contact">
-    <a class="btn btn--solid" href={`tel:${company.phoneHref}`}><span>Appeler · {company.phone}</span><span class="arr" aria-hidden="true"></span></a>
+    <a class="btn btn--red" href={`tel:${company.phoneHref}`}><span>Appeler · {company.phone}</span><span class="arr" aria-hidden="true"></span></a>
     <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span><span class="arr" aria-hidden="true"></span></a>
   </div>
 </div>
