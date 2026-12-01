@@ -19,6 +19,10 @@ function initHeader() {
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     h.classList.toggle('is-scrolled', y > 8);
+    // seuil de 14 px et rebond iPhone ignoré, sinon l'en-tête clignote pendant le glissé
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (y < 0 || y > max) return;
+    if (Math.abs(y - last) < 14) return;
     if (!menuOpen()) h.classList.toggle('is-hidden', y > last && y > 400);
     last = y;
   }, { passive: true });

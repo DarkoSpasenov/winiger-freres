@@ -171,6 +171,7 @@ html:not(.js) .loader { display: none; }
 .site-header { height: var(--header); background: transparent; border: 0; color: var(--cream); transition: transform .6s var(--ease), background .4s, color .4s; }
 .site-header::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,21,23,.55), rgba(20,21,23,0)); opacity: 1; transition: opacity .4s; pointer-events: none; }
 .site-header.is-solid { background: rgba(28,30,32,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (pointer: coarse) { .site-header.is-solid { background: rgba(28,30,32,.97); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .site-header.is-solid::before { opacity: 0; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .site-header .wrap { max-width: none; }
