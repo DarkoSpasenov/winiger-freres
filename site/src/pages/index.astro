@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Btn from '../components/Btn.astro';
 import Hours from '../components/Hours.astro';
+import CarDrawing from '../components/CarDrawing.astro';
 import { company, services, storage, wash, prestigeBrands, mapsLink } from '../data/site';
 
 // Une photo réelle de l'atelier par prestation (aperçu au survol)
@@ -37,11 +38,19 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   <section class="hp-hero on-dark" data-hero data-scrub="pin" data-after-loader aria-labelledby="hp-title">
     <div class="hp-hero__stick">
       <div class="wrap hp-hero__top">
-        <p class="lbl" data-rv><b>01</b> Carrosserie de Grolley · depuis {company.founded}</p>
+        <div class="hp-hero__meta" data-rv>
+          <p class="lbl"><b>01</b> Carrosserie de Grolley · depuis {company.founded}</p>
+          <p class="lbl hp-coord">46°50′ N · 7°04′ E</p>
+        </div>
         <h1 id="hp-title" class="display hp-hero__title" data-split>
           La précision <em>pour</em> passion
         </h1>
       </div>
+      <a class="badge" href="#entreprise" aria-label="Descendre vers l'entreprise">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bdg" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+          <text><textPath href="#bdg" textLength="462" lengthAdjust="spacing">Carrosserie de Grolley · Depuis 2004 · </textPath></text></svg>
+        <span class="badge__arr" aria-hidden="true">↓</span>
+      </a>
       <div class="hp-hero__frame">
         <Pic name="ext-008" class="hp-hero__img hp-hero__img--wide" sizes="100vw" priority mask={false} position="50% 78%" />
         <Pic name="ext-009" class="hp-hero__img hp-hero__img--tall" sizes="100vw" priority mask={false} position="50% 92%" />
@@ -64,7 +73,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   </div>
 
   <!-- ========== L'ENTREPRISE ========== -->
-  <section class="section bg-ink hp-about" id="entreprise" aria-labelledby="hp-about-title">
+  <section class="section bg-ink hp-about" data-scrub id="entreprise" aria-labelledby="hp-about-title">
+    <span class="bignum" aria-hidden="true">02</span>
     <div class="wrap hp-about__grid">
       <div class="hp-about__media">
         <Pic name="atelier-cabines" ratio="4/5" sizes="(min-width: 901px) 44vw, 100vw" mask={false} position="40% 50%" />
@@ -88,6 +98,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   <section class="bg-ink hp-mani" data-scrub aria-label="Notre exigence">
     <div class="wrap">
       <p class="display hp-mani__text" data-words>De la citadine à la <em>Ferrari</em>, de la <em>Tesla</em> à la 911 de collection : une seule exigence, la <em>précision</em>.</p>
+      <CarDrawing />
     </div>
   </section>
 
@@ -100,7 +111,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
       </div>
       <div class="hp-reel__track" data-htrack>
         {reel.map((r, i) => (
-          <figure class="hp-card">
+          <figure class="hp-card" data-cursor="Atelier">
             <Pic name={r.img as any} sizes="(min-width: 901px) 34vw, 80vw" mask={false} />
             <figcaption><b>{String(i + 1).padStart(2, '0')}</b><span>{r.t}</span><em>{r.d}</em></figcaption>
           </figure>
@@ -115,7 +126,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   </section>
 
   <!-- ========== PRESTATIONS ========== -->
-  <section class="section hp-serv" id="carrosserie" aria-labelledby="hp-serv-title">
+  <section class="section hp-serv" data-scrub id="carrosserie" aria-labelledby="hp-serv-title">
+    <span class="bignum" aria-hidden="true">03</span>
     <div class="wrap">
       <div class="hp-serv__head">
         <p class="lbl" data-rv><b>03</b> Carrosserie &amp; services</p>
@@ -144,6 +156,13 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     </div>
   </section>
 
+  <!-- ========== MOT GÉANT REMPLI DE PHOTO ========== -->
+  <section class="bg-ink hp-word" data-scrub aria-hidden="true">
+    <div class="hp-word__src"><Pic name="ferrari-6215" sizes="100vw" mask={false} alt="" /></div>
+    <p class="hp-word__t" data-fill>Passion</p>
+    <p class="hp-word__sub"><span>Ferrari</span><span>Porsche</span><span>Lamborghini</span><span>Tesla</span></p>
+  </section>
+
   <!-- ========== PRESTIGE ========== -->
   <section class="bg-ink hp-prest" id="prestige" aria-labelledby="hp-prest-title">
     <div class="hp-prest__hero" data-scrub>
@@ -161,11 +180,11 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     </div>
     <p class="sr-only">Marques réparées régulièrement à l'atelier : {prestigeBrands.join(', ')}.</p>
     <div class="wrap hp-duo">
-      <a href="/prestige-collection/#restauration" class="hp-duo__a" data-rv>
+      <a href="/prestige-collection/#restauration" class="hp-duo__a" data-rv data-cursor="Voir">
         <Pic name="resto-alpine-tolerie" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="35% 50%" />
         <span class="hp-duo__meta"><b>01</b><span class="display">Restauration</span><span class="arrow-btn" set:html={arrow}></span></span>
       </a>
-      <a href="/prestige-collection/#competition" class="hp-duo__a hp-duo__a--low" data-rv style="--d:2">
+      <a href="/prestige-collection/#competition" class="hp-duo__a hp-duo__a--low" data-cursor="Voir" data-rv style="--d:2">
         <Pic name="course-gt4" ratio="4/3" sizes="(min-width: 901px) 46vw, 100vw" alt="" position="60% 50%" />
         <span class="hp-duo__meta"><b>02</b><span class="display">Compétition</span><span class="arrow-btn" set:html={arrow}></span></span>
       </a>
@@ -184,7 +203,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   </section>
 
   <!-- ========== GARDIENNAGE ========== -->
-  <section class="section hp-stor" id="gardiennage" aria-labelledby="hp-stor-title">
+  <section class="section hp-stor" data-scrub id="gardiennage" aria-labelledby="hp-stor-title">
+    <span class="bignum" aria-hidden="true">05</span>
     <div class="wrap hp-stor__grid">
       <div class="hp-stor__text">
         <p class="lbl" data-rv><b>05</b> Gardiennage</p>
@@ -205,7 +225,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   </section>
 
   <!-- ========== LAVAGE ========== -->
-  <section class="section bg-ink hp-wash" id="lavage" aria-labelledby="hp-wash-title">
+  <section class="section bg-ink hp-wash" data-scrub id="lavage" aria-labelledby="hp-wash-title">
+    <span class="bignum" aria-hidden="true">06</span>
     <div class="wrap hp-wash__grid">
       <div class="hp-wash__media">
         <Pic name="lavage-haute-pression" ratio="4/5" sizes="(min-width: 901px) 34vw, 100vw" mask={false} position="45% 50%" />
@@ -227,7 +248,8 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   </section>
 
   <!-- ========== CONTACT ========== -->
-  <section class="section hp-contact" id="contact" aria-labelledby="hp-contact-title">
+  <section class="section hp-contact" data-scrub id="contact" aria-labelledby="hp-contact-title">
+    <span class="bignum" aria-hidden="true">07</span>
     <div class="wrap hp-contact__grid">
       <div>
         <p class="lbl" data-rv><b>07</b> Contact</p>
@@ -251,11 +273,11 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   /* ---------- HERO : titre géant, la photo s'ouvre en plein écran au défilement ---------- */
   .hp-hero { position: relative; height: 210svh; background: var(--coal); color: var(--cream); --q: min(1, calc(var(--p, 0) * 1.6)); }
   .hp-hero__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .hp-hero__top { --tsz: min(8.6vw, 22vh); padding-top: calc(var(--header) + 3vh); position: relative; z-index: 1; max-width: none; transform: translateY(calc(var(--q) * -12vh)); opacity: calc(1 - var(--q) * 1.4); }
+  .hp-hero__top { --tsz: min(8.2vw, 22vh); padding-top: calc(var(--header) + 3vh); position: relative; z-index: 1; max-width: none; transform: translateY(calc(var(--q) * -12vh)); opacity: calc(1 - var(--q) * 1.4); }
   .hp-hero__top .lbl { color: var(--fg-dim); margin-bottom: 1.6vh; }
   .hp-hero__title { font-size: var(--tsz); line-height: .8; margin: 0; white-space: nowrap; letter-spacing: -.015em; }
   .hp-hero__frame { position: absolute; z-index: 2; overflow: hidden;
-    top: calc((var(--header) + 3vh + 2.4vh + 30px + min(8.6vw, 22vh) * .8) * (1 - var(--q)));
+    top: calc((var(--header) + 3vh + 2.4vh + 30px + min(8.2vw, 22vh) * .8) * (1 - var(--q)));
     left: calc(var(--m) * (1 - var(--q))); right: calc(var(--m) * (1 - var(--q)));
     bottom: calc(2.4vh * (1 - var(--q)));
     border-radius: calc(var(--r-lg) * (1 - var(--q))); }
@@ -446,4 +468,34 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   .hp-contact__phone a:hover { color: var(--ink); }
   .hp-contact__hours .hours th, .hp-contact__hours .hours td { border-color: var(--line); }
   @media (max-width: 900px) { .hp-contact__grid { grid-template-columns: 1fr; } }
+
+  /* ---------- GRAPHISME ---------- */
+  .hp-hero__meta { display: flex; justify-content: space-between; gap: 20px; }
+  .hp-coord { font-variant-numeric: tabular-nums; }
+  .hp-coord::after { content: none; }
+  .badge { position: absolute; z-index: 4; right: calc(var(--m) + 2vw); top: calc(var(--header) + 3vh + 2.4vh + 30px + min(8.2vw, 22vh) * .8 + 28px); width: 144px; height: 144px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-decoration: none; opacity: calc(1 - var(--q) * 2.5); transition: transform .6s var(--ease); }
+  .badge:hover { transform: scale(1.08); }
+  .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: rot 16s linear infinite; }
+  .badge text { font-family: var(--f-sans); font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: #fff; }
+  .badge__arr { font-size: 1.9rem; font-weight: 700; line-height: 1; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) { .badge { display: none; } .hp-coord { display: none; } }
+
+  section[data-scrub] { overflow: clip; }
+  .bignum { position: absolute; right: -2vw; top: clamp(20px, 4vw, 60px); z-index: 0; pointer-events: none; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; font-size: 34vw; line-height: .75; letter-spacing: -.03em;
+    color: transparent; -webkit-text-stroke: 1.5px var(--line); transform: translateY(calc((var(--p, .5) - .5) * 30%)); }
+  .bg-ink .bignum { -webkit-text-stroke-color: rgba(242,239,233,.09); }
+  .hp-serv .bignum { right: auto; left: -2vw; top: auto; bottom: 2vw; }
+  .hp-about > .wrap, .hp-serv > .wrap, .hp-stor > .wrap, .hp-wash > .wrap, .hp-contact > .wrap { position: relative; z-index: 1; }
+
+
+  .hp-word { position: relative; padding-block: clamp(40px, 6vw, 90px); text-align: center; }
+  .hp-word__src { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+  .hp-word__t { margin: 0; font-family: var(--f-sans); font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 31vw; line-height: .78; letter-spacing: -.02em;
+    color: var(--red); background-size: 130% auto; background-position: 50% calc(30% + var(--p, .5) * 40%); -webkit-background-clip: text; background-clip: text;
+    transform: scale(calc(.86 + var(--p, .5) * .2)); }
+  .hp-word__t.has-img { color: transparent; }
+  .hp-word__sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: clamp(16px, 2vw, 28px) 0 0; font-weight: 800; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg-dim); }
+  .hp-word__sub span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: middle; }
+  @media (max-width: 900px) { .hp-word__t { font-size: 32vw; background-size: 260% auto; background-position: 85% 40%; } }
 </style>

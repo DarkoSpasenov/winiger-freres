@@ -1,0 +1,74 @@
+---
+// Dessin technique d'un coupé générique (aucune marque) qui se trace au défilement.
+// Les repères renvoient aux prestations réelles de l'atelier.
+const callouts: { n: string; t: string; x: number; y: number; lx: number; ly: number; end?: number; href: string }[] = [
+  { n: '02', t: 'Tôlerie', x: 1000, y: 262, lx: 1060, ly: 140, end: 1190, href: '/carrosserie/#carrosserie' },
+  { n: '03', t: 'Débosselage', x: 700, y: 270, lx: 760, ly: 70, href: '/carrosserie/#debosselage' },
+  { n: '04', t: 'Peinture', x: 480, y: 250, lx: 380, ly: 70, href: '/carrosserie/#peinture' },
+  { n: '05', t: 'Vitrages', x: 520, y: 175, lx: 260, ly: 120, href: '/carrosserie/#vitrages' },
+];
+---
+<figure class="car" aria-hidden="true">
+  <svg viewBox="0 0 1200 470" fill="none">
+    <g class="car__grid">
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => <line x1={i * 100} y1="20" x2={i * 100} y2="400" />)}
+    </g>
+    <g class="car__body">
+      <path pathLength="1" d="M120 330 C104 300 110 262 142 246 L262 222 C362 150 470 118 600 115 C700 113 762 136 822 186 C902 206 1010 214 1070 232 C1100 242 1113 268 1105 300 L1092 330 L1015 330 A85 85 0 0 0 845 330 L385 330 A85 85 0 0 0 215 330 Z" />
+      <path pathLength="1" d="M318 220 C400 164 492 141 598 139 C680 138 736 157 786 193 Z" />
+      <path pathLength="1" d="M600 139 L612 214 L616 322" />
+      <path pathLength="1" d="M806 200 L800 322" />
+      <path pathLength="1" d="M150 262 C400 248 800 244 1088 262" />
+      <path pathLength="1" d="M1040 236 L1086 246" />
+      <circle pathLength="1" cx="300" cy="330" r="70" /><circle pathLength="1" cx="300" cy="330" r="44" />
+      <circle pathLength="1" cx="930" cy="330" r="70" /><circle pathLength="1" cx="930" cy="330" r="44" />
+      <path pathLength="1" d="M40 400 H1160" />
+    </g>
+    <g class="car__dims">
+      <path pathLength="1" d="M300 430 H930 M300 420 V440 M930 420 V440" />
+      <path pathLength="1" d="M120 455 H1105 M120 445 V465 M1105 445 V465" />
+    </g>
+    <text class="car__dimt" x="615" y="424" text-anchor="middle">Empattement</text>
+    <text class="car__dimt" x="612" y="449" text-anchor="middle">Longueur hors tout</text>
+    {callouts.map((c) => (
+      <g class="car__call">
+        {c.end ? (
+          <>
+            <path pathLength="1" d={`M${c.x} ${c.y} L${c.lx} ${c.ly + 8} H${c.end}`} />
+            <circle cx={c.x} cy={c.y} r="6" />
+            <text x={c.end} y={c.ly - 2} text-anchor="end"><tspan class="n">{c.n}</tspan> {c.t}</text>
+          </>
+        ) : (
+          <>
+            <path pathLength="1" d={`M${c.x} ${c.y} L${c.lx} ${c.ly + 8} H${c.lx + (c.lx > c.x ? 60 : -60)}`} />
+            <circle cx={c.x} cy={c.y} r="6" />
+            <text x={c.lx + (c.lx > c.x ? 66 : -66)} y={c.ly + 12} text-anchor={c.lx > c.x ? 'start' : 'end'}><tspan class="n">{c.n}</tspan> {c.t}</text>
+          </>
+        )}
+      </g>
+    ))}
+  </svg>
+  <figcaption><span>Fig. 01</span> Coupé · vue de profil · échelle libre</figcaption>
+</figure>
+
+<style is:global>
+  .car { margin: clamp(40px, 6vw, 100px) 0 0; position: relative; color: var(--cream); }
+  .car svg { width: 100%; height: auto; overflow: visible; }
+  .car__grid line { stroke: var(--line-d); stroke-width: 1; stroke-dasharray: 2 6; }
+  .car__body path, .car__body circle, .car__dims path, .car__call path {
+    stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p, 1) * 2.2 - .45, 1));
+  }
+  .car__body path:first-child { stroke: var(--red-hi); stroke-width: 2.4; }
+  .car__dims path { stroke: var(--fg-mute); stroke-width: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p, 1) * 2.2 - .75, 1)); }
+  .car__call path { stroke: var(--fg-dim); stroke-width: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p, 1) * 2.4 - 1, 1)); }
+  .car__call circle { fill: var(--red); opacity: clamp(0, var(--p, 1) * 3 - 1.2, 1); }
+  .car text { font-family: var(--f-sans); font-size: 15px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; fill: var(--cream); }
+  .car__call text { opacity: clamp(0, var(--p, 1) * 3 - 1.4, 1); }
+  .car__call .n { fill: var(--red-hi); }
+  .car__dimt { fill: var(--fg-mute) !important; font-size: 11px !important; opacity: clamp(0, var(--p, 1) * 3 - 1.5, 1); }
+  .car figcaption { display: flex; gap: 14px; margin-top: 18px; font-weight: 700; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--fg-mute); border-top: 1px solid var(--line-d); padding-top: 14px; }
+  .car figcaption span { color: var(--red-hi); }
+  @media (max-width: 700px) { .car text { font-size: 26px; } .car__dimt { display: none; } .car__call text { letter-spacing: .08em; } }
+  @media (prefers-reduced-motion: reduce) { .car * { stroke-dashoffset: 0 !important; opacity: 1 !important; } }
+</style>

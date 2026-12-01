@@ -201,7 +201,46 @@ function initMagnet() {
   });
 }
 
+// ---------- Texte rempli d'une photo ----------
+function initFill() {
+  document.querySelectorAll<HTMLElement>('[data-fill]').forEach((el) => {
+    const img = el.parentElement?.querySelector('img'); if (!img) return;
+    const apply = () => { const u = img.currentSrc || img.src; if (u) { el.style.backgroundImage = `url("${u}")`; el.classList.add('has-img'); } };
+    img.loading = 'eager';
+    if (img.complete && img.naturalWidth) apply(); else img.addEventListener('load', apply, { once: true });
+  });
+}
+
+// ---------- Curseur ----------
+function initCursor() {
+  if (!finePointer || reduce) return;
+  const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<span class="cursor__l"></span>';
+  document.body.appendChild(c);
+  const label = c.querySelector<HTMLElement>('.cursor__l')!;
+  let x = -100, y = -100, cx = -100, cy = -100;
+  window.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; c.classList.add('on'); }, { passive: true });
+  document.addEventListener('mouseleave', () => c.classList.remove('on'));
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target as HTMLElement;
+    const lab = t.closest<HTMLElement>('[data-cursor]');
+    const link = t.closest('a, button, summary, label');
+    c.classList.toggle('is-label', !!lab);
+    c.classList.toggle('is-link', !lab && !!link);
+    label.textContent = lab ? lab.dataset.cursor || '' : '';
+  });
+  root.classList.add('has-cursor');
+  const loop = () => {
+    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+    c.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+
 export function initMotion() {
+  initFill();
+  initCursor();
   initLoader();
   initWords();
   initReveals();

@@ -265,3 +265,12 @@ main h2.display.h2::after { content: none !important; }
   .loader__foot span { display: none; }
   .loader__foot { justify-content: center; }
 }
+
+/* ---------- Curseur ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 1200; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: normal; }
+.cursor.on { opacity: 1; }
+.cursor::before { content: ''; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); transition: transform .45s var(--ease), background .3s; }
+.cursor.is-link::before { transform: scale(3.4); background: rgba(226, 0, 26, .25); }
+.cursor.is-label::before { transform: scale(8); }
+.cursor__l { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); color: #fff; font-family: var(--f-sans); font-weight: 800; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .25s; }
+.cursor.is-label .cursor__l { opacity: 1; transition-delay: .1s; }
