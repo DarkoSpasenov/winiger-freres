@@ -4,7 +4,7 @@ import Pic from '../components/Pic.astro';
 import Btn from '../components/Btn.astro';
 import Hours from '../components/Hours.astro';
 import CarDrawing from '../components/CarDrawing.astro';
-import { company, services, storage, wash, prestigeBrands, mapsLink } from '../data/site';
+import { company, services, storage, wash, prestigeBrands, insurers, mapsLink } from '../data/site';
 
 // Une photo réelle de l'atelier par prestation (aperçu au survol)
 const rowImg: Record<string, string> = {
@@ -168,6 +168,20 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     </div>
   </section>
 
+  <!-- ========== ASSURANCES PARTENAIRES ========== -->
+  <section class="hp-ins" aria-labelledby="hp-ins-title">
+    <div class="wrap hp-ins__head">
+      <h2 id="hp-ins-title" class="hp-ins__t">Assurances partenaires</h2>
+      <p class="hp-ins__p">On règle le sinistre directement avec votre assureur. <a href="/carrosserie/#assurances">En savoir plus</a></p>
+    </div>
+    <div class="mq hp-ins__mq" aria-hidden="true">
+      <div class="mq__track">
+        {[0, 1].map(() => <span>{insurers.map((n) => <span class="mq__item">{n}<i class="mq__dot"></i></span>)}</span>)}
+      </div>
+    </div>
+    <p class="sr-only">Assurances partenaires : {insurers.join(', ')}.</p>
+  </section>
+
   <!-- ========== MOT GÉANT REMPLI DE PHOTO ========== -->
   <section class="bg-ink hp-word" data-scrub aria-hidden="true">
     <p class="hp-word__t">Passion</p>
@@ -322,6 +336,16 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     .hp-hero__intro { font-size: .95rem; }
     .hp-hero .badge { display: none; }
   }
+
+  /* ---------- ASSURANCES PARTENAIRES ---------- */
+  .hp-ins { background: var(--cream); color: var(--ink); padding-top: clamp(20px, 3vw, 40px); }
+  .hp-ins__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 30px; padding-bottom: clamp(16px, 2vw, 24px); }
+  .hp-ins__t { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 800; font-stretch: 112%; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; }
+  .hp-ins__p { margin: 0; color: #5f5b55; font-weight: 600; font-size: .95rem; }
+  .hp-ins__p a { color: var(--red); }
+  .hp-ins__mq { background: var(--red); border-color: var(--red); color: #fff; }
+  .hp-ins__mq .mq__dot { background: #fff; }
+  .hp-ins__mq .mq__item:nth-child(even) { -webkit-text-stroke-color: #fff; }
 
   /* ---------- L'ENTREPRISE ---------- */
   .hp-about { padding-top: clamp(80px, 11vw, 180px); }
