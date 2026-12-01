@@ -83,17 +83,17 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
     <div class="wrap hp-about__grid">
       <div class="hp-about__media">
         <Pic name="atelier-cabines" ratio="4/5" sizes="(min-width: 901px) 44vw, 100vw" mask={false} position="40% 50%" />
-        <span class="hp-about__stamp" aria-hidden="true">Depuis<b>2004</b></span>
       </div>
       <div class="hp-about__text">
         <p class="lbl" data-rv>L'entreprise</p>
-        <h2 id="hp-about-title" class="display h2" data-split>Richard et <em>Fabrice</em> Winiger</h2>
-        <p class="hp-about__p" data-rv>Fondée en {company.founded} par <strong>Richard</strong> et <strong>Fabrice Winiger</strong>, la Carrosserie de Grolley répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
-        <ul class="chips" data-rv>
-          <li>TESLA Approved Body Shop</li>
-          <li>Carrosserie Suisse</li>
-          <li>Entreprise formatrice</li>
-        </ul>
+        <h2 id="hp-about-title" class="display h2" data-split>Deux frères, un atelier</h2>
+        <p class="hp-about__p" data-rv>Richard et Fabrice Winiger ont fondé la Carrosserie de Grolley en {company.founded}. On y répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
+        <ol class="hp-tl" data-rv>
+          <li><b>2004</b><span>Création de l'atelier à Grolley</span></li>
+          <li><b>2021</b><span>TESLA Approved Body Shop</span></li>
+          <li><b>2026</b><span>Agrandissement et showroom</span></li>
+        </ol>
+        <p class="hp-about__tags" data-rv>Membre Carrosserie Suisse · Entreprise formatrice</p>
         <div data-rv><Btn href="/entreprise/">Notre histoire</Btn></div>
       </div>
     </div>
@@ -333,6 +333,12 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   @keyframes spin { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
   .hp-about__p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--fg-dim); margin: clamp(24px, 3vw, 40px) 0 28px; max-width: 34ch; }
   .hp-about__p strong { color: var(--cream); font-weight: 700; }
+  .hp-tl { list-style: none; padding: 0; margin: 0 0 22px; border-top: 1px solid var(--line-d); }
+  .hp-tl li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line-d); }
+  .hp-tl b { font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; color: var(--cream); min-width: 3.3ch; }
+  .hp-tl li:first-child b { color: var(--red-hi); }
+  .hp-tl span { font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; color: var(--fg-dim); }
+  .hp-about__tags { margin: 0 0 34px; font-size: .9rem; font-weight: 600; color: var(--fg-mute); }
   .chips { list-style: none; padding: 0; margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chips li { border: 1px solid var(--line-d); border-radius: 999px; padding: 9px 16px; font-size: .88rem; font-weight: 650; letter-spacing: 0; text-transform: none; }
   @media (max-width: 900px) {
