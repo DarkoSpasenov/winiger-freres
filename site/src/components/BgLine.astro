@@ -1,0 +1,14 @@
+---
+// Tracé graphique en arrière-plan : une trajectoire qui se dessine au défilement (lit --p de la section).
+interface Props { v?: 1 | 2 | 3 | 4; tone?: 'red' | 'light' | 'dark' }
+const { v = 1, tone = 'red' } = Astro.props;
+const paths: Record<number, string[]> = {
+  1: ['M-40 620 C220 600 300 180 620 210 S980 640 1240 380', 'M-40 660 C240 640 330 230 640 250 S1000 680 1240 430'],
+  2: ['M1240 120 C960 160 900 560 600 520 S180 140 -40 300', 'M1240 165 C980 200 920 600 610 565 S200 190 -40 345'],
+  3: ['M-40 300 C260 300 340 640 640 620 S1020 160 1240 200', 'M-40 345 C280 345 360 685 650 665 S1040 205 1240 245'],
+  4: ['M300 -40 C330 260 900 240 920 460 S560 700 620 840', 'M345 -40 C375 255 945 235 965 455 S605 695 665 840'],
+};
+---
+<svg class={`bgl bgl--${tone}`} viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {paths[v].map((d, i) => <path d={d} pathLength="1" class={i ? 'bgl__b' : 'bgl__a'} />)}
+</svg>
