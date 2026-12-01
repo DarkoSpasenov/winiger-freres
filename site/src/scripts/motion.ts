@@ -247,7 +247,7 @@ function initSlides() {
     if (sl.length < 2) return;
     let i = 0;
     const show = (k: number) => {
-      sl[i].classList.remove('on'); i = k % sl.length; sl[i].classList.add('on');
+      sl.forEach((x) => x.classList.remove('was')); sl[i].classList.remove('on'); sl[i].classList.add('was'); i = k % sl.length; sl[i].classList.add('on');
       // relance le zoom lent
       sl[i].querySelectorAll('img').forEach((im) => { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; });
       segs.forEach((s, j) => { s.classList.toggle('done', j < i); s.classList.remove('cur'); });
