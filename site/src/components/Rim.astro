@@ -1,0 +1,18 @@
+---
+// Jante dessinée au trait, en fond de section ; tourne doucement avec le défilement (--p).
+const spokes = [0, 72, 144, 216, 288];
+---
+<svg class="rim" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <circle r="96" class="rim__tyre" />
+  <circle r="80" />
+  <circle r="74" class="rim__thin" />
+  <circle r="16" />
+  <circle r="9" class="rim__thin" />
+  {spokes.map((a) => (
+    <g transform={`rotate(${a})`}>
+      <path d="M-5 -15 L-9 -73 M5 -15 L9 -73" />
+      <circle cx="0" cy="-12" r="1.6" class="rim__bolt" />
+    </g>
+  ))}
+  <path class="rim__cal" d="M58 -50 A76 76 0 0 1 76 6" />
+</svg>
