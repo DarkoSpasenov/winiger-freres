@@ -72,11 +72,6 @@ void hours;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__word">{'Winiger\u00a0Frères'.split('').map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</div>
-      <div class="loader__foot"><span>Carrosserie de Grolley</span><b data-count>000</b><span>Depuis 2004</span></div>
-      <div class="loader__bar"></div>
-    </div>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <Header />
     <main id="contenu" tabindex="-1">

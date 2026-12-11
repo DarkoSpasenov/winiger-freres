@@ -1,596 +1,258 @@
 ---
+// Accueil — refonte « atelier » (déc. 2026)
+// Objectif unique : qu'un visiteur comprenne en 10 secondes ce que fait l'atelier
+// et qu'il demande un devis. Tous les faits viennent de src/data/site.ts.
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import Btn from '../components/Btn.astro';
 import Hours from '../components/Hours.astro';
-import CarDrawing from '../components/CarDrawing.astro';
-import BgLine from '../components/BgLine.astro';
-import Rim from '../components/Rim.astro';
-import { company, services, storage, wash, prestigeBrands, insurers, mapsLink } from '../data/site';
+import '../styles/home.css';
+import { company, storage, wash, insurers, certifications, mapsLink } from '../data/site';
 
-// Une photo réelle de l'atelier par prestation (aperçu au survol)
-const rowImg: Record<string, string> = {
-  reparation: 'atelier-6194',
-  carrosserie: 'atelier-9880',
-  debosselage: 'huracan-reparation',
-  peinture: 'huracan-cabine',
-  vitrages: 'atelier-4916',
-  remplacement: 'ext-6177',
-  complementaires: 'reception-2023',
-};
-const ticker = ['Carrosserie toutes marques', 'Prestige & collection', 'TESLA Approved Body Shop', 'Restauration', 'Gardiennage', 'Station de lavage'];
-// Défilement horizontal « À l'atelier » : uniquement des photos réelles de l'entreprise
-const reel = [
-  { img: 'atelier-6194', t: "L'atelier", d: 'Grolley · Fribourg' },
-  { img: 'huracan-cabine', t: 'Cabine de peinture', d: 'Lamborghini Huracán' },
-  { img: 'resto-911-caisse', t: 'Restauration', d: 'Porsche 911' },
-  { img: 'atelier-6314', t: 'Préparation', d: 'Avant peinture' },
-  { img: 'cup-reparation', t: 'Compétition', d: 'Porsche 911 Cup' },
-  { img: 'gt3-enseigne', t: 'Sport', d: 'Porsche 911 GT3' },
-  { img: 'reception-2023', t: 'La réception', d: 'Accueil des clients' },
-] as const;
-const heroSlides = [
-  { img: 'atelier-vue-haute', cap: "L'atelier vu d'en haut · Grolley", pos: '52% 62%' },
+const tel = `tel:${company.phoneHref}`;
+
+const steps = [
+  { n: '01', t: 'Vous nous appelez', d: `Par téléphone au ${company.phone}, par e-mail ou directement à l'atelier de Grolley.` },
+  { n: '02', t: 'Devis gratuit', d: "On évalue les dégâts, on établit le devis et on vous accompagne dans l'annonce du sinistre à votre assurance." },
+  { n: '03', t: 'On s’occupe de tout', d: 'Prise en charge du véhicule sur le lieu de votre choix et voiture de remplacement récente pendant les travaux.' },
+  { n: '04', t: 'Vous la retrouvez', d: 'Tôlerie, peinture au four et finitions faites chez nous. Votre voiture vous est rendue réparée.' },
 ];
-const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
+
+const services = [
+  { img: 'atelier-6194', t: 'Réparation toutes marques', d: 'Personnel formé aux exigences de chaque marque, gestion du sinistre comprise.', size: 'xl', pos: '50% 55%' },
+  { img: 'atelier-9880', t: 'Tôlerie & redressage', d: "Remplacement d'éléments et banc de redressage, outillage de dernière génération.", size: 'm', pos: '50% 50%' },
+  { img: 'huracan-cabine', t: 'Peinture & finition', d: 'Peinture au four, finitions mates, teintes de véhicules anciens.', size: 'm', pos: '50% 45%' },
+  { img: 'huracan-reparation', t: 'Débosselage', d: 'Remise en forme des éléments de carrosserie déformés.', size: 's', pos: '50% 50%' },
+  { img: null, t: 'Vitrages', d: 'Pare-brise, lunette arrière, vitres latérales : réparation, remplacement et teintage.', size: 's' },
+  { img: 'ext-6177', t: 'Voiture de remplacement', d: 'Un véhicule récent pour vous pendant toute la durée des travaux.', size: 's', pos: '50% 60%' },
+] as const;
+
+const stages = [
+  { img: 'huracan-reparation', k: 'Réparation', d: 'Face avant déposée' },
+  { img: 'huracan-appret', k: 'Apprêt', d: 'Capot et ailes préparés' },
+  { img: 'huracan-cabine', k: 'Peinture', d: 'En cabine, teinte rouge' },
+] as const;
+
+const worlds = [
+  { img: 'gt3-enseigne', k: 'Sport & prestige', t: 'Ferrari, Porsche, Lamborghini…', href: '/prestige-collection/#prestige', pos: '50% 55%' },
+  { img: 'tesla-model-y', k: 'TESLA Approved Body Shop', t: 'Membre du réseau depuis mai 2021', href: '/prestige-collection/#tesla', pos: '45% 60%' },
+  { img: 'resto-alpine-tolerie', k: 'Restauration', t: 'Alpine A110, Porsche 911 classiques', href: '/prestige-collection/#restauration', pos: '50% 50%' },
+  { img: 'course-438-face', k: 'Compétition', t: 'Nos couleurs sur les circuits', href: '/prestige-collection/#competition', pos: '50% 50%' },
+] as const;
+
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const phoneIco = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.2 1.5H2.5a1 1 0 0 0-1 1.1A12 12 0 0 0 13.4 14.5a1 1 0 0 0 1.1-1v-2.7l-3-1.2-1.4 1.6a8.5 8.5 0 0 1-4.3-4.3l1.6-1.4z"/></svg>';
 ---
 <Base
   title="Winiger Frères · Carrosserie de Grolley (Fribourg) — depuis 2004"
-  description="Carrosserie toutes marques à Grolley (FR) depuis 2004 : réparation, peinture, vitrages, véhicules de prestige et de collection, TESLA Approved Body Shop, gardiennage chauffé et tunnel de lavage."
+  description="Carrosserie toutes marques à Grolley (FR) depuis 2004 : réparation, peinture, vitrages, véhicules de prestige et de collection, TESLA Approved Body Shop, gardiennage chauffé et tunnel de lavage. Devis gratuit."
   schema
 >
-  <!-- ========== HERO : photo plein écran, titre posé dessus ========== -->
-  <section class="hp-hero on-dark" data-hero data-scrub="top" data-after-loader aria-labelledby="hp-title">
-    <div class="hp-hero__frame" data-slides>
-      {heroSlides.map((h, k) => (
-        <div class={`sl${k === 0 ? ' on' : ''}`} data-cap={h.cap}><Pic name={h.img as any} class="hp-hero__img" sizes="100vw" priority={k === 0} mask={false} position={h.pos} /></div>
-      ))}
-      <div class="hp-hero__shade" aria-hidden="true"></div>
-      {heroSlides.length > 1 && <div class="wrap hp-hero__sl" aria-hidden="true">
-        <span class="hp-hero__cnt"><b data-sl-n>01</b> / {String(heroSlides.length).padStart(2, '0')}</span>
-        <span class="hp-hero__cap" data-sl-cap>{heroSlides[0].cap}</span>
-        <span class="hp-hero__segs">{heroSlides.map(() => <i></i>)}</span>
-      </div>}
-    </div>
-    <div class="wrap hp-hero__in">
-      <p class="lbl hp-hero__meta" data-rv>Carrosserie à Grolley depuis {company.founded}</p>
-      <h1 id="hp-title" class="display hp-hero__title" data-split>
-        <span class="hp-l1">La précision</span>
-        <span class="hp-l2"><em>pour</em> passion</span>
+<div class="hm">
+
+  <!-- 1. HERO : qui, quoi, où, et l'action à faire -->
+  <section class="hm-hero" data-hero aria-labelledby="hm-title">
+    <Pic name="atelier-vue-haute" class="hm-hero__bg" sizes="100vw" priority mask={false} position="55% 62%" />
+    <div class="hm-hero__shade" aria-hidden="true"></div>
+    <div class="hm-wrap hm-hero__in">
+      <p class="hm-eyebrow hm-in" style="--d:0"><span class="hm-dot"></span>Carrosserie à Grolley · Fribourg · depuis {company.founded}</p>
+      <h1 id="hm-title" class="hm-hero__title hm-in" style="--d:1">
+        Votre voiture,<br /><em>comme neuve<span class="hm-red">.</span></em>
       </h1>
-      <div class="hp-hero__bar">
-        <p class="hp-hero__intro">Carrosserie toutes marques, prestige &amp; collection, gardiennage et station de lavage à Grolley.</p>
-        <div class="btns">
-          <Btn href="/contact/" variant="red">Demander un devis</Btn>
-          <Btn href={`tel:${company.phoneHref}`}>{company.phone}</Btn>
-        </div>
+      <p class="hm-hero__lead hm-in" style="--d:2">
+        Réparation toutes marques, peinture et vitrages. Devis gratuit, voiture de remplacement
+        et prise en charge chez vous ou au travail&nbsp;: on s’occupe de tout.
+      </p>
+      <div class="hm-ctas hm-in" style="--d:3">
+        <a class="hm-btn hm-btn--red" href="/contact/">Demander un devis gratuit <Fragment set:html={arrow} /></a>
+        <a class="hm-btn hm-btn--ghost" href={tel}><Fragment set:html={phoneIco} />{company.phone}</a>
       </div>
     </div>
-    <a class="badge" href="#entreprise" aria-label="Descendre vers l'entreprise">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bdg" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
-        <text><textPath href="#bdg" textLength="462" lengthAdjust="spacing">Carrosserie de Grolley · Depuis 2004 · </textPath></text></svg>
-      <span class="badge__arr" aria-hidden="true">↓</span>
-    </a>
+    <ul class="hm-hero__proof hm-wrap" aria-label="Reconnaissances">
+      {certifications.map((c) => <li><b>{c.name}</b><span>{c.detail}</span></li>)}
+    </ul>
   </section>
 
-  <div class="mq" aria-hidden="true">
-    <div class="mq__track">
-      {[0, 1].map(() => <span>{ticker.map((t) => <span class="mq__item">{t}<i class="mq__dot"></i></span>)}</span>)}
-    </div>
-  </div>
-
-  <!-- ========== L'ENTREPRISE ========== -->
-  <section class="section bg-ink hp-about" data-scrub id="entreprise" aria-labelledby="hp-about-title">
-    <BgLine v={1} />
-    <Rim />
-    <div class="wrap hp-about__grid">
-      <div class="hp-about__media">
-        <Pic name="atelier-cabines" ratio="4/5" sizes="(min-width: 901px) 44vw, 100vw" mask={false} position="40% 50%" />
-      </div>
-      <div class="hp-about__text">
-        <p class="lbl" data-rv>L'entreprise</p>
-        <h2 id="hp-about-title" class="display h2" data-split>Deux frères, un atelier</h2>
-        <p class="hp-about__p" data-rv>Richard et Fabrice Winiger ont fondé la Carrosserie de Grolley en {company.founded}. On y répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
-        <ol class="hp-tl" data-rv>
-          <li><b>2004</b><span>Création de l'atelier à Grolley</span></li>
-          <li><b>2021</b><span>TESLA Approved Body Shop</span></li>
-          <li><b>2026</b><span>Agrandissement et showroom</span></li>
-        </ol>
-        <p class="hp-about__tags" data-rv>Membre Carrosserie Suisse · Entreprise formatrice</p>
-        <div data-rv><Btn href="/entreprise/">Notre histoire</Btn></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== MANIFESTE ========== -->
-  <section class="bg-ink hp-mani" data-scrub aria-label="Notre exigence">
-    <div class="wrap">
-      <p class="display hp-mani__text" data-words>Une citadine, une <em>Ferrari</em>, une <em>Tesla</em> ou une vieille 911 : à l'atelier, elles passent toutes par les mêmes mains.</p>
-      <CarDrawing />
-    </div>
-  </section>
-
-  <!-- ========== À L'ATELIER : défilement horizontal ========== -->
-  <section class="bg-ink hp-reel" data-hsec aria-labelledby="hp-reel-title">
-    <div class="hp-reel__stick">
-      <div class="wrap hp-reel__head">
-        <h2 id="hp-reel-title" class="display hp-reel__title">À l'atelier</h2>
-        <p class="lbl">Photos prises chez nous</p>
-      </div>
-      <div class="hp-reel__track" data-htrack>
-        {reel.map((r, i) => (
-          <figure class="hp-card" data-cursor="Atelier">
-            <Pic name={r.img as any} sizes="(min-width: 901px) 34vw, 80vw" mask={false} />
-            <figcaption><b>{String(i + 1).padStart(2, '0')}</b><span>{r.t}</span><em>{r.d}</em></figcaption>
-          </figure>
+  <!-- 2. COMMENT ÇA SE PASSE : rassurer, rendre simple -->
+  <section class="hm-sec hm-steps" aria-labelledby="hm-steps-title">
+    <div class="hm-wrap">
+      <header class="hm-head hm-rv">
+        <p class="hm-eyebrow"><span class="hm-dot"></span>Un accrochage, une rayure, un sinistre ?</p>
+        <h2 id="hm-steps-title" class="hm-h2">Simple comme <em>un coup de fil.</em></h2>
+      </header>
+      <ol class="hm-steps__list">
+        {steps.map((s, i) => (
+          <li class="hm-step hm-rv" style={`--d:${i}`}>
+            <span class="hm-step__n" aria-hidden="true">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
         ))}
-        <a class="hp-card hp-card--more" href="/locaux/">
-          <span class="display">Toutes<br />les photos</span>
-          <span class="arrow-btn" set:html={arrow}></span>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. PRESTATIONS : photos réelles de l'atelier -->
+  <section class="hm-sec hm-serv" id="carrosserie" aria-labelledby="hm-serv-title">
+    <div class="hm-wrap">
+      <header class="hm-head hm-head--split hm-rv">
+        <div>
+          <p class="hm-eyebrow"><span class="hm-dot"></span>Ce qu’on fait à l’atelier</p>
+          <h2 id="hm-serv-title" class="hm-h2">Toute la carrosserie,<br /><em>sous un même toit.</em></h2>
+        </div>
+        <a class="hm-link" href="/carrosserie/">Toutes les prestations <Fragment set:html={arrow} /></a>
+      </header>
+      <div class="hm-bento">
+        {services.map((s, i) => (
+          <a href="/carrosserie/" class={`hm-tile hm-tile--${s.size}${s.img ? '' : ' hm-tile--plain'} hm-rv`} style={`--d:${i % 3}`}>
+            {s.img && <Pic name={s.img} sizes={s.size === 'xl' ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 30vw, 100vw'} mask={false} position={s.pos} class="hm-tile__img" />}
+            <span class="hm-tile__txt">
+              <span class="hm-tile__t">{s.t}</span>
+              <span class="hm-tile__d">{s.d}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LE GESTE : une voiture, trois étapes (photos réelles d'une même Huracán) -->
+  <section class="hm-sec hm-craft" aria-labelledby="hm-craft-title">
+    <div class="hm-wrap">
+      <header class="hm-head hm-head--split hm-rv">
+        <div>
+          <p class="hm-eyebrow hm-eyebrow--light"><span class="hm-dot"></span>Le métier, étape par étape</p>
+          <h2 id="hm-craft-title" class="hm-h2">De la tôle <em>à la teinte.</em></h2>
+        </div>
+        <p class="hm-craft__note">Une Lamborghini Huracán passée par notre atelier : réparée, apprêtée, puis peinte en cabine.</p>
+      </header>
+      <ol class="hm-stages">
+        {stages.map((s, i) => (
+          <li class="hm-stage hm-rv" style={`--d:${i}`}>
+            <Pic name={s.img} sizes="(min-width: 900px) 33vw, 100vw" mask={false} class="hm-stage__img" />
+            <p class="hm-stage__cap"><span>{String(i + 1).padStart(2, '0')}</span><b>{s.k}</b>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. LES FRÈRES : la promesse humaine -->
+  <section class="hm-sec hm-bros" id="entreprise" aria-labelledby="hm-bros-title">
+    <div class="hm-wrap hm-bros__grid">
+      <Pic name="reception-2023" class="hm-bros__img hm-rv" sizes="(min-width: 900px) 50vw, 100vw" mask={false} position="50% 50%" />
+      <div class="hm-bros__txt hm-rv" style="--d:1">
+        <p class="hm-eyebrow"><span class="hm-dot"></span>Deux frères, un atelier, depuis {company.founded}</p>
+        <h2 id="hm-bros-title" class="hm-quote">Une citadine, une Ferrari, une Tesla ou une vieille 911&nbsp;: elles passent toutes <em>par les mêmes mains.</em></h2>
+        <p class="hm-bros__by">Richard et Fabrice Winiger ont fondé la Carrosserie de Grolley en {company.founded}. On y répare toutes marques, des voitures du quotidien aux sportives de prestige et de collection.</p>
+        <a class="hm-link" href="/entreprise/">Découvrir l’entreprise <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ASSURANCES : lever le frein n°1 -->
+  <section class="hm-ins" aria-labelledby="hm-ins-title">
+    <div class="hm-wrap hm-ins__grid hm-rv">
+      <div>
+        <h2 id="hm-ins-title" class="hm-h3">Un sinistre&nbsp;? On s’occupe des démarches.</h2>
+        <p>Nous vous accompagnons dans l’annonce et la gestion du sinistre avec votre assurance.</p>
+        <a class="hm-link hm-link--light" href="/carrosserie/#assurances">Assurances partenaires <Fragment set:html={arrow} /></a>
+      </div>
+      <ul class="hm-ins__list" aria-label="Assurances partenaires">
+        {insurers.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. PRESTIGE, TESLA, RESTAURATION, COMPÉTITION -->
+  <section class="hm-sec hm-worlds" id="prestige" aria-labelledby="hm-worlds-title">
+    <div class="hm-wrap">
+      <header class="hm-head hm-head--split hm-rv">
+        <div>
+          <p class="hm-eyebrow hm-eyebrow--light"><span class="hm-dot"></span>Pour les passionnés</p>
+          <h2 id="hm-worlds-title" class="hm-h2">Sport, prestige <em>&amp; collection.</em></h2>
+        </div>
+        <a class="hm-link hm-link--light" href="/prestige-collection/">Voir les réalisations <Fragment set:html={arrow} /></a>
+      </header>
+      <div class="hm-worlds__row">
+        {worlds.map((w, i) => (
+          <a class="hm-world hm-rv" href={w.href} style={`--d:${i}`}>
+            <Pic name={w.img} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 85vw" mask={false} position={w.pos} class="hm-world__img" />
+            <span class="hm-world__txt"><span class="hm-world__k">{w.k}</span><span class="hm-world__t">{w.t}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. AUSSI CHEZ NOUS -->
+  <section class="hm-sec hm-more" aria-labelledby="hm-more-title">
+    <div class="hm-wrap">
+      <header class="hm-head hm-rv">
+        <p class="hm-eyebrow"><span class="hm-dot"></span>Aussi chez nous</p>
+        <h2 id="hm-more-title" class="hm-h2">Garder et <em>faire briller.</em></h2>
+      </header>
+      <div class="hm-more__grid">
+        <a class="hm-card hm-rv" href="/gardiennage/" id="gardiennage">
+          <Pic name="gard-sportives" sizes="(min-width: 900px) 45vw, 100vw" mask={false} class="hm-card__img" />
+          <span class="hm-card__body">
+            <span class="hm-card__k">Gardiennage</span>
+            <span class="hm-card__t">Un sous-sol chauffé, accessible par ascenseur, réservé aux véhicules.</span>
+            <span class="hm-card__meta">{storage.duration} · dès {storage.rates[0].price} {storage.rates[0].unit}</span>
+          </span>
+        </a>
+        <a class="hm-card hm-rv" style="--d:1" href="/station-de-lavage/" id="lavage">
+          <Pic name="tunnel-porsche" sizes="(min-width: 900px) 45vw, 100vw" mask={false} class="hm-card__img" />
+          <span class="hm-card__body">
+            <span class="hm-card__k">Station de lavage</span>
+            <span class="hm-card__t">{wash.type}. {wash.promise}</span>
+            <span class="hm-card__meta">{wash.street}, {company.zip} {company.city}</span>
+          </span>
         </a>
       </div>
-      <div class="wrap hp-reel__prog" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
-  <!-- ========== PRESTATIONS ========== -->
-  <section class="section hp-serv" data-scrub id="carrosserie" aria-labelledby="hp-serv-title">
-    <BgLine v={2} />
-    <Rim />
-    <div class="wrap">
-      <div class="hp-serv__head">
-        <p class="lbl" data-rv>Carrosserie &amp; services</p>
-        <h2 id="hp-serv-title" class="display hp-serv__title" data-split>Prestations<sup>({String(services.length).padStart(2, '0')})</sup></h2>
-        <p class="hp-serv__intro" data-rv>Toutes marques, tous travaux. Devis gratuits, voitures de remplacement et accompagnement dans la gestion des sinistres.</p>
-      </div>
-      <div class="hp-sv" data-sv>
-        <div class="hp-sv__stage" aria-hidden="true">
-          <div class="hp-sv__frame">
-            {services.map((sv, i) => <div class:list={['hp-sv__img', i === 0 && 'on']} data-sv-img={i}><Pic name={rowImg[sv.id] as any} sizes="(min-width: 901px) 40vw, 1px" alt="" mask={false} /></div>)}
-            <span class="hp-sv__num" data-sv-num>01</span>
-          </div>
-          <div class="hp-sv__meta"><span class="hp-sv__bar"><i data-sv-bar></i></span><span><b data-sv-cur>01</b> / {String(services.length).padStart(2, '0')}</span></div>
-        </div>
-        <ol class="hp-rows">
-          {services.map((sv, i) => (
-            <li data-sv-row={i} class:list={[i === 0 && 'on']}>
-              <a href={`/carrosserie/#${sv.id}`} class="hp-row">
-                <span class="hp-row__n">{String(i + 1).padStart(2, '0')}</span>
-                <span class="hp-row__t display">{sv.title}</span>
-                <span class="arrow-btn" set:html={arrow}></span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div class="hp-serv__cta" data-rv>
-        <Btn href="/carrosserie/" variant="red">Voir le détail des prestations</Btn>
-        <Btn href="/contact/">Demander un devis</Btn>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== ASSURANCES PARTENAIRES ========== -->
-  <section class="hp-ins" aria-labelledby="hp-ins-title">
-    <div class="wrap hp-ins__head">
-      <h2 id="hp-ins-title" class="hp-ins__t">Assurances partenaires</h2>
-      <p class="hp-ins__p">On règle le sinistre directement avec votre assureur. <a href="/carrosserie/#assurances">En savoir plus</a></p>
-    </div>
-    <div class="mq hp-ins__mq" aria-hidden="true">
-      <div class="mq__track">
-        {[0, 1].map(() => <span>{insurers.map((n) => <span class="mq__item">{n}<i class="mq__dot"></i></span>)}</span>)}
-      </div>
-    </div>
-    <p class="sr-only">Assurances partenaires : {insurers.join(', ')}.</p>
-  </section>
-
-  <!-- ========== MOT GÉANT REMPLI DE PHOTO ========== -->
-  <section class="bg-ink hp-word" data-scrub aria-hidden="true">
-    <p class="hp-word__t">Passion</p>
-    <p class="hp-word__sub"><span>Ferrari</span><span>Porsche</span><span>Lamborghini</span><span>Tesla</span></p>
-  </section>
-
-  <!-- ========== PRESTIGE ========== -->
-  <section class="bg-ink hp-prest" id="prestige" aria-labelledby="hp-prest-title">
-    <div class="hp-prest__hero" data-scrub>
-      <Pic name="ferrari-6215" class="hp-prest__bg" sizes="100vw" mask={false} position="50% 55%" />
-      <div class="hp-prest__shade" aria-hidden="true"></div>
-      <div class="wrap hp-prest__in">
-        <p class="lbl" data-rv>Prestige &amp; collection</p>
-        <h2 id="hp-prest-title" class="display hp-prest__title" data-split>Sport, prestige <em>&amp; collection</em></h2>
-      </div>
-    </div>
-    <div class="mq mq--cream" aria-hidden="true">
-      <div class="mq__track" style="animation-direction: reverse">
-        {[0, 1].map(() => <span>{prestigeBrands.map((b) => <span class="mq__item">{b}<i class="mq__dot"></i></span>)}</span>)}
-      </div>
-    </div>
-    <p class="sr-only">Marques réparées régulièrement à l'atelier : {prestigeBrands.join(', ')}.</p>
-    <div class="wrap hp-duo">
-      <a href="/prestige-collection/#restauration" class="hp-post" data-rv data-cursor="Voir">
-        <div class="hp-post__ph">
-          <Pic name="resto-alpine-tolerie" sizes="(min-width: 901px) 46vw, 100vw" alt="" mask={false} position="35% 50%" />
-          <span class="hp-post__txt">
-            <span class="display hp-post__t">Restauration</span>
-          </span>
-          <span class="arrow-btn hp-post__go" set:html={arrow}></span>
-        </div>
-      </a>
-      <a href="/prestige-collection/#competition" class="hp-post hp-post--low" data-cursor="Voir" data-rv style="--d:2">
-        <div class="hp-post__ph">
-          <Pic name="course-gt4" sizes="(min-width: 901px) 46vw, 100vw" alt="" mask={false} position="62% 50%" />
-          <span class="hp-post__txt">
-            <span class="display hp-post__t">Compétition</span>
-          </span>
-          <span class="arrow-btn hp-post__go" set:html={arrow}></span>
-        </div>
-      </a>
-    </div>
-    <a href="/prestige-collection/#tesla" class="wrap hp-tesla">
-      <div class="hp-tesla__in">
-        <Pic name="tesla-model-y" class="hp-tesla__img" sizes="(min-width: 901px) 50vw, 100vw" alt="" position="30% 60%" />
-        <div class="hp-tesla__txt">
-          <p class="lbl">Agrément constructeur</p>
-          <p class="display hp-tesla__t" data-split>TESLA Approved <em>Body Shop</em></p>
-          <p class="hp-tesla__since">Membre du réseau depuis mai 2021</p>
-          <span class="link">La compétence Tesla</span>
+  <!-- 9. VENIR : adresse, horaires, appel -->
+  <section class="hm-sec hm-visit" id="contact" aria-labelledby="hm-visit-title">
+    <div class="hm-wrap hm-visit__grid">
+      <div class="hm-visit__txt hm-rv">
+        <p class="hm-eyebrow"><span class="hm-dot"></span>Passez nous voir</p>
+        <h2 id="hm-visit-title" class="hm-h2">Venez voir <em>l’atelier.</em></h2>
+        <p class="hm-visit__addr">{company.street}, {company.zip} {company.city}<br /><a href={tel}>{company.phone}</a> · <a href={`mailto:${company.email}`}>{company.email}</a></p>
+        <div class="hm-visit__hours"><Hours /></div>
+        <div class="hm-ctas">
+          <a class="hm-btn hm-btn--red" href="/contact/">Demander un devis gratuit <Fragment set:html={arrow} /></a>
+          <a class="hm-btn hm-btn--line" href={mapsLink(company.mapsQuery)} target="_blank" rel="noopener">Itinéraire<span class="sr-only"> (nouvel onglet)</span> <Fragment set:html={arrow} /></a>
         </div>
       </div>
-    </a>
-  </section>
-
-  <!-- ========== GARDIENNAGE ========== -->
-  <section class="section hp-stor" data-scrub id="gardiennage" aria-labelledby="hp-stor-title">
-    <BgLine v={3} />
-    <Rim />
-    <div class="wrap hp-stor__grid">
-      <div class="hp-stor__text">
-        <p class="lbl" data-rv>Gardiennage</p>
-        <h2 id="hp-stor-title" class="display h2" data-split>Gardiennage <em>au sous-sol</em></h2>
-        <p class="hp-stor__p" data-rv>{storage.intro} {storage.duration}.</p>
-        <dl class="hp-figs">
-          <div data-rv><dt>Sous-sol chauffé</dt><dd class="display">−<span data-count-to="1">0</span></dd><span>avec ascenseur</span></div>
-          <div data-rv style="--d:1"><dt>Durée</dt><dd class="display"><span data-count-to="12">0</span></dd><span>mois au maximum</span></div>
-          <div data-rv style="--d:2"><dt>Dès</dt><dd class="display"><span data-count-to="200">0</span>.–</dd><span>CHF par mois</span></div>
-        </dl>
-        <div data-rv><Btn href="/gardiennage/" variant="solid">Gardiennage &amp; tarifs</Btn></div>
-      </div>
-      <div class="hp-stor__media">
-        <Pic name="gard-sportives" class="hp-stor__a" sizes="(min-width: 901px) 50vw, 100vw" mask={false} />
-        <Pic name="gard-1" class="hp-stor__b" sizes="(min-width: 901px) 24vw, 50vw" />
-      </div>
+      <Pic name="facade-enseigne" class="hm-visit__img hm-rv" sizes="(min-width: 900px) 50vw, 100vw" mask={false} position="50% 50%" />
     </div>
   </section>
 
-  <!-- ========== LAVAGE ========== -->
-  <section class="section bg-ink hp-wash" data-scrub id="lavage" aria-labelledby="hp-wash-title">
-    <BgLine v={4} />
-    <Rim />
-    <div class="wrap hp-wash__grid">
-      <div class="hp-wash__media">
-        <Pic name="lavage-haute-pression" ratio="4/5" sizes="(min-width: 901px) 34vw, 100vw" mask={false} position="45% 50%" />
-        <Pic name="tunnel-porsche" class="hp-wash__small" ratio="3/4" sizes="(min-width: 901px) 18vw, 40vw" position="50% 55%" />
-      </div>
-      <div class="hp-wash__text">
-        <p class="lbl" data-rv>Lavage</p>
-        <h2 id="hp-wash-title" class="display h2" data-split>Station de <em>lavage</em></h2>
-        <p class="hp-wash__p" data-rv>{wash.type}. {wash.promise} Et une piste de lavage haute pression sous l'auvent rouge.</p>
-        <dl class="spec" data-rv>
-          <div><dt>Adresse</dt><dd>{wash.street}, {company.zip} {company.city}</dd></div>
-        </dl>
-        <div class="btns" data-rv style="margin-top:32px">
-          <Btn href="/station-de-lavage/" variant="solid">La station</Btn>
-          <Btn href={mapsLink(wash.mapsQuery)} external>Itinéraire</Btn>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Barre d'action fixe sur téléphone -->
+  <nav class="hm-dock" aria-label="Contact rapide">
+    <a href={tel}><Fragment set:html={phoneIco} />Appeler</a>
+    <a href="/contact/" class="hm-dock__main">Devis gratuit <Fragment set:html={arrow} /></a>
+  </nav>
+</div>
 
-  <!-- ========== CONTACT ========== -->
-  <section class="section hp-contact" data-scrub id="contact" aria-labelledby="hp-contact-title">
-    <BgLine v={2} />
-    <Rim />
-    <div class="wrap hp-contact__grid">
-      <div>
-        <p class="lbl" data-rv>Contact</p>
-        <h2 id="hp-contact-title" class="display h2" data-split>Route de l'Industrie-<em>Ouest 11</em></h2>
-        <p class="hp-contact__addr" data-rv>{company.zip} {company.city} · canton de Fribourg<br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
-        <p class="hp-contact__phone" data-rv><a href={`tel:${company.phoneHref}`} class="display">{company.phone}</a></p>
-        <div class="btns" data-rv>
-          <Btn href={mapsLink(company.mapsQuery)} external variant="solid">Itinéraire</Btn>
-          <Btn href="/contact/">Écrire</Btn>
-        </div>
-      </div>
-      <div class="hp-contact__hours" data-rv>
-        <p class="lbl">Horaires</p>
-        <Hours />
-      </div>
-    </div>
-  </section>
+<script>
+  // Apparition douce au défilement (désactivée si l'utilisateur réduit les animations)
+  const els = document.querySelectorAll<HTMLElement>('.hm-rv');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    els.forEach((e) => io.observe(e));
+  }
+  // la barre d'action apparaît une fois le hero passé
+  const dock = document.querySelector<HTMLElement>('.hm-dock');
+  const hero = document.querySelector<HTMLElement>('.hm-hero');
+  if (dock && hero) {
+    const upd = () => dock.classList.toggle('is-on', hero.getBoundingClientRect().bottom < 0);
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+</script>
 </Base>
-
-<style is:global>
-  /* ---------- HERO : photo plein écran, le titre posé dessus ---------- */
-  .hp-hero { position: relative; height: 100svh; min-height: 560px; background: var(--coal); color: var(--cream); overflow: hidden; }
-  .hp-hero__frame { position: absolute; inset: 0; overflow: hidden; transform: translateY(calc(var(--p, 0) * 30%)); }
-  .hp-hero__frame .sl { position: absolute; inset: 0; z-index: 0; clip-path: inset(0 0 0 100%); }
-  .hp-hero__frame .sl.was { z-index: 1; clip-path: inset(0); }
-  .hp-hero__frame .sl.on { z-index: 2; clip-path: inset(0); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1); }
-  .hp-hero__img { position: absolute !important; inset: 0; border-radius: 0; }
-  .hp-hero__img img { height: 100%; }
-  .hp-hero__frame .sl .pic img { animation: kb 7.5s linear both; animation-play-state: paused; }
-  .hp-hero__frame .sl.on .pic img, .hp-hero__frame .sl.was .pic img { animation-play-state: running; }
-  @keyframes kb { from { scale: 1.12; } to { scale: 1.02; } }
-  .hp-hero__shade { position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: linear-gradient(0deg, rgba(16,17,19,.92) 0%, rgba(16,17,19,.55) 34%, rgba(16,17,19,0) 62%), linear-gradient(180deg, rgba(16,17,19,.55) 0%, rgba(16,17,19,0) 22%); }
-  .hp-hero__sl { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--header) + 10px); max-width: none; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 13px; color: rgba(242,239,233,.8); }
-  .hp-hero__cnt { font-variant-numeric: tabular-nums; white-space: nowrap; } .hp-hero__cnt b { color: #fff; }
-  .hp-hero__cap { flex: 1; }
-  .hp-hero__segs { display: flex; gap: 6px; }
-  .hp-hero__segs i { width: 40px; height: 2px; background: rgba(242,239,233,.3); position: relative; overflow: hidden; }
-  .hp-hero__segs i::after { content: ''; position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: left; }
-  .hp-hero__segs i.done::after { transform: scaleX(1); }
-  .hp-hero__segs i.cur::after { animation: seg 5.5s linear forwards; }
-  @keyframes seg { to { transform: scaleX(1); } }
-  .hp-hero__in { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; max-width: none; padding-bottom: clamp(24px, 4vh, 48px);
-    transform: translateY(calc(var(--p, 0) * -18vh)); opacity: calc(1 - var(--p, 0) * 1.6); }
-  .hp-hero__meta { color: rgba(242,239,233,.8); margin: 0 0 1.4vh; }
-  .hp-hero__title { font-size: min(10.4vw, 19vh); line-height: .88; margin: 0; letter-spacing: -.02em; display: flex; flex-direction: column; text-shadow: 0 2px 40px rgba(0,0,0,.25); }
-  .hp-l1, .hp-l2 { display: flex; flex-wrap: wrap; gap: 0 .24em; }
-  .hp-l2 { padding-left: 1.1em; }
-  .hp-hero__bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(18px, 3vh, 34px); padding-top: clamp(16px, 2.4vh, 24px); border-top: 1px solid rgba(242,239,233,.22); }
-  .hp-hero__intro { max-width: 40ch; margin: 0; color: rgba(242,239,233,.86); font-size: clamp(.98rem, 1.15vw, 1.12rem); line-height: 1.5; }
-  .hp-hero .badge { bottom: calc(clamp(24px, 4vh, 48px) + 130px); }
-  @media (max-width: 900px) {
-    .hp-hero { min-height: 600px; }
-    .hp-hero__segs { display: none; }
-    .hp-hero__sl { font-size: 11px; gap: 10px; }
-    .hp-hero__title { font-size: 13.2vw; }
-    .hp-l2 { padding-left: 0; }
-    .hp-hero__shade { background: linear-gradient(0deg, rgba(16,17,19,.95) 0%, rgba(16,17,19,.62) 44%, rgba(16,17,19,0) 72%), linear-gradient(180deg, rgba(16,17,19,.6) 0%, rgba(16,17,19,0) 22%); }
-    .hp-hero__intro { font-size: .95rem; }
-    .hp-hero .badge { display: none; }
-  }
-  /* au doigt : photo fixe, sans parallaxe ni zoom (évite les sauts sur iPhone) */
-  @media (pointer: coarse) {
-    .hp-hero__frame { transform: none; }
-    .hp-hero__frame .sl .pic img { animation: none; scale: 1; }
-    html.js:not(.is-ready) .hp-hero__img img { scale: 1; }
-    .hp-hero__in { transform: none; opacity: 1; }
-  }
-
-  /* ---------- ASSURANCES PARTENAIRES ---------- */
-  .hp-ins { background: var(--cream); color: var(--ink); padding-top: clamp(20px, 3vw, 40px); }
-  .hp-ins__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 30px; padding-bottom: clamp(16px, 2vw, 24px); }
-  .hp-ins__t { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 800; font-stretch: 112%; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; }
-  .hp-ins__p { margin: 0; color: #5f5b55; font-weight: 600; font-size: .95rem; }
-  .hp-ins__p a { color: var(--red); }
-  .hp-ins__mq { background: var(--red); border-color: var(--red); color: #fff; }
-  .hp-ins__mq .mq__dot { background: #fff; }
-  .hp-ins__mq .mq__item:nth-child(even) { -webkit-text-stroke-color: #fff; }
-
-  /* ---------- L'ENTREPRISE ---------- */
-  .hp-about { padding-top: clamp(80px, 11vw, 180px); }
-  .hp-about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
-  .hp-about__media { grid-column: 1 / span 5; position: relative; }
-  .hp-about__text { grid-column: 7 / span 6; }
-  .hp-about__stamp { position: absolute; right: -28px; bottom: 36px; display: grid; place-items: center; text-align: center; width: 132px; height: 132px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; line-height: 1.3; animation: spin 18s linear infinite; }
-  .hp-about__stamp b { display: block; font-stretch: 68%; font-weight: 900; font-size: 2.6rem; letter-spacing: 0; line-height: .9; }
-  @keyframes spin { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
-  .hp-about__p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--fg-dim); margin: clamp(24px, 3vw, 40px) 0 28px; max-width: 34ch; }
-  .hp-about__p strong { color: var(--cream); font-weight: 700; }
-  .hp-tl { list-style: none; padding: 0; margin: 0 0 22px; border-top: 1px solid var(--line-d); }
-  .hp-tl li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line-d); }
-  .hp-tl b { font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; color: var(--cream); min-width: 3.3ch; }
-  .hp-tl li:first-child b { color: var(--red-hi); }
-  .hp-tl span { font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; color: var(--fg-dim); }
-  .hp-about__tags { margin: 0 0 34px; font-size: .9rem; font-weight: 600; color: var(--fg-mute); }
-  .chips { list-style: none; padding: 0; margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips li { border: 1px solid var(--line-d); border-radius: 999px; padding: 9px 16px; font-size: .88rem; font-weight: 650; letter-spacing: 0; text-transform: none; }
-  @media (max-width: 900px) {
-    .hp-about__media, .hp-about__text { grid-column: 1 / -1; }
-    .hp-about__media { margin-right: 22px; }
-    .hp-about__stamp { right: -22px; width: 104px; height: 104px; } .hp-about__stamp b { font-size: 2rem; }
-    .hp-about__text { margin-top: 32px; }
-  }
-
-  /* ---------- MANIFESTE : les mots s'allument ---------- */
-  .hp-mani { padding-block: clamp(60px, 10vw, 160px) clamp(100px, 14vw, 220px); }
-  .hp-mani__text { font-size: clamp(1.7rem, 4vw, 4.6rem); line-height: 1; margin: 0; max-width: 22ch; }
-  .hp-mani__text .w { overflow: visible; }
-  .hp-mani__text .wi { opacity: calc(.16 + .84 * clamp(0, (var(--p, 0) * 2.1 - .35) * var(--n) - var(--i), 1)); transition: opacity .2s linear; }
-
-  /* ---------- À L'ATELIER ---------- */
-  .hp-reel { position: relative; }
-  .hp-reel__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3vh, 40px); }
-  .hp-reel__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; max-width: none; }
-  .hp-reel__head .lbl { color: var(--fg-dim); margin: 0; }
-  .hp-reel__title { font-size: clamp(2rem, 4.6vw, 5.4rem); margin: 0; }
-  .hp-reel__track { display: flex; gap: clamp(14px, 1.6vw, 24px); padding-inline: var(--m); width: max-content; will-change: transform; }
-  .hp-card { flex: none; width: clamp(280px, 34vw, 560px); margin: 0; }
-  .hp-card .pic { aspect-ratio: 4/3; height: auto; }
-  .hp-card:nth-child(even) .pic { aspect-ratio: 4/5; width: 78%; }
-  .hp-card { display: flex; flex-direction: column; justify-content: center; }
-  .hp-card figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; font-size: .88rem; }
-  .hp-card figcaption b { color: var(--red-hi); }
-  .hp-card figcaption em { font-style: normal; color: var(--fg-mute); font-weight: 600; letter-spacing: .08em; }
-  .hp-card--more { align-self: stretch; width: clamp(220px, 22vw, 340px); border-radius: var(--r); background: var(--red); color: #fff; text-decoration: none; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
-  .hp-card--more .display { font-size: clamp(1.5rem, 2.3vw, 2.5rem); }
-  .hp-card--more .arrow-btn { opacity: 1; width: 64px; height: 64px; }
-  .hp-card--more:hover .arrow-btn { background: #fff; color: var(--red); transform: rotate(45deg); }
-  .hp-reel__prog { height: 2px; max-width: none; }
-  .hp-reel__prog span { display: block; height: 2px; background: var(--line-d); position: relative; }
-  .hp-reel__prog span::after { content: ''; position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--p, 0)); }
-  @media (max-width: 900px) {
-    .hp-reel { padding-block: 72px; }
-    .hp-reel__stick { position: relative; height: auto; }
-    .hp-reel__head { flex-direction: column; align-items: flex-start; }
-    .hp-reel__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; transform: none !important; }
-    .hp-reel__track::-webkit-scrollbar { display: none; }
-    .hp-card { width: 78vw; scroll-snap-align: center; }
-    .hp-card:nth-child(even) .pic { width: 100%; aspect-ratio: 4/3; }
-    .hp-card--more { width: 60vw; }
-    .hp-reel__prog { display: none; }
-  }
-
-  /* ---------- PRESTATIONS : liste numérotée ---------- */
-  .hp-serv { background: var(--cream); }
-  .hp-serv__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: end; margin-bottom: clamp(40px, 6vw, 90px); }
-  .hp-serv__head .lbl { grid-column: 1 / -1; margin: 0; }
-  .hp-serv__title { white-space: nowrap; grid-column: 1 / span 8; font-size: clamp(2.4rem, 7vw, 8.2rem); margin: 0; }
-  .hp-serv__title sup { font-size: .22em; color: var(--red); vertical-align: top; position: relative; top: .5em; margin-left: .2em; letter-spacing: .02em; }
-  .hp-serv__intro { grid-column: 9 / span 4; margin: 0; color: rgba(24,25,27,.68); line-height: 1.55; }
-  /* Scène collante à gauche (photo + grand numéro), liste à droite */
-  .hp-sv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px); align-items: start; }
-  .hp-sv__stage { position: sticky; top: calc(var(--header) + 3vh); }
-  .hp-sv__frame { position: relative; aspect-ratio: 1/1; max-height: calc(100svh - var(--header) - 12vh); width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
-  .hp-sv__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity .2s linear .6s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); }
-  .hp-sv__img.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); transition: opacity 0s, transform 1.4s var(--ease), clip-path .9s var(--ease-io); z-index: 1; }
-  .hp-sv__img .pic { height: 100%; border-radius: 0; }
-  .hp-sv__img .pic img { height: 100%; }
-  .hp-sv__frame::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(20,21,23,.7), rgba(20,21,23,0) 45%); pointer-events: none; }
-  .hp-sv__num { position: absolute; z-index: 3; left: 22px; bottom: 6px; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; font-size: clamp(4.4rem, 9vw, 9rem); line-height: .85; color: var(--cream); letter-spacing: -.02em; }
-  .hp-sv__meta { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-weight: 650; font-size: .88rem; letter-spacing: 0; }
-  .hp-sv__meta b { color: var(--red); }
-  .hp-sv__bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
-  .hp-sv__bar i { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--k, .14)); transition: transform .6s var(--ease); }
-
-  .hp-rows { list-style: none; margin: 0; padding: 0; counter-reset: none; }
-  .hp-rows > li { border-top: 1px solid var(--line); }
-  .hp-rows > li:last-child { border-bottom: 1px solid var(--line); }
-  .hp-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; column-gap: 18px; padding: clamp(16px, 2.2vh, 24px) 0; color: var(--ink); text-decoration: none; }
-  .hp-row__n { color: var(--red); font-weight: 650; font-size: .88rem; }
-  .hp-row__t { font-size: clamp(1.25rem, 2.1vw, 2.2rem); color: rgba(24,25,27,.3); transition: color .4s var(--ease), transform .5s var(--ease); }
-  .hp-row .arrow-btn { width: 40px; height: 40px; border-color: var(--line); color: var(--ink); transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease); }
-  .hp-rows > li.on .hp-row__t { color: var(--ink); }
-  .hp-rows > li.on .arrow-btn, .hp-row:hover .arrow-btn { background: var(--red); border-color: var(--red); color: #fff; }
-  .hp-row:hover .hp-row__t { color: var(--red); transform: translateX(8px); }
-  .hp-row:hover .arrow-btn { transform: rotate(45deg); }
-  .hp-serv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 4vw, 56px); }
-  @media (max-width: 900px) {
-    .hp-serv__title, .hp-serv__intro { grid-column: 1 / -1; }
-    .hp-sv { grid-template-columns: 1fr; }
-    .hp-sv__stage { display: none; }
-    .hp-row { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 12px; padding: 15px 0; }
-    .hp-row__t { color: var(--ink); font-size: clamp(1.05rem, 4.8vw, 1.4rem); }
-    .hp-row .arrow-btn { width: 34px; height: 34px; }
-  }
-
-  /* ---------- PRESTIGE ---------- */
-  .hp-prest__hero { position: relative; min-height: clamp(520px, 92vh, 980px); display: flex; align-items: flex-end; overflow: hidden; }
-  .hp-prest__bg { position: absolute !important; inset: -8% 0; border-radius: 0; }
-  .hp-prest__bg img { height: 100%; transform: translateY(calc((var(--p, .5) - .5) * 12%)) scale(1.06); }
-  .hp-prest__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28,30,32,1) 0%, rgba(28,30,32,.35) 45%, rgba(28,30,32,.1) 100%); }
-  .hp-prest__in { position: relative; z-index: 2; padding-bottom: clamp(40px, 6vw, 90px); max-width: none; }
-  .hp-prest__title { font-size: clamp(2.2rem, 6.4vw, 7.4rem); margin: 0; max-width: 12ch; }
-  .hp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); padding-block: clamp(64px, 7vw, 110px) clamp(32px, 4vw, 60px); }
-  .hp-post { position: relative; display: block; color: var(--cream); text-decoration: none; }
-  .hp-post__ph { position: relative; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: var(--coal-2); }
-  .hp-post__ph .pic { position: absolute !important; inset: 0; border-radius: 0; }
-  .hp-post__ph .pic img { height: 100%; transition: transform 1.2s var(--ease); }
-  .hp-post:hover .pic img { transform: scale(1.05); }
-  .hp-post__ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(16,17,19,.8) 0%, rgba(16,17,19,0) 50%); pointer-events: none; }
-  .hp-post__txt { position: absolute; z-index: 2; left: 18px; right: 60px; bottom: 16px; }
-  .hp-post__t { font-size: clamp(1.1rem, 2vw, 1.9rem); line-height: 1; }
-  .hp-post__go { position: absolute; z-index: 2; right: 14px; bottom: 14px; width: 36px; height: 36px; opacity: 1; background: transparent; border-color: rgba(242,239,233,.5); color: var(--cream); }
-  .hp-post:hover .hp-post__go { background: var(--red); border-color: var(--red); transform: rotate(45deg); }
-  .hp-duo__a:hover .arrow-btn, .hp-tesla:hover .arrow-btn { background: var(--red); border-color: var(--red); opacity: 1; transform: rotate(45deg); }
-  .hp-tesla { display: block; text-decoration: none; color: var(--cream); padding-bottom: clamp(80px, 11vw, 180px); max-width: var(--max); }
-  .hp-tesla__in { display: grid; grid-template-columns: 1fr 1fr; background: var(--coal-2); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-d); }
-  .hp-tesla__img { border-radius: 0; min-height: 360px; }
-  .hp-tesla__img img { height: 100%; transition: transform 1.2s var(--ease); }
-  .hp-tesla:hover .hp-tesla__img img { transform: scale(1.05); }
-  .hp-tesla__txt { padding: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
-  .hp-tesla__txt .lbl { color: var(--fg-dim); margin: 0; }
-  .hp-tesla__t { font-size: clamp(1.8rem, 3.3vw, 3.8rem); margin: 0; }
-  .hp-tesla__since { margin: 0; color: var(--fg-dim); }
-  .hp-tesla .link { align-self: flex-start; margin-top: 8px; }
-  @media (max-width: 900px) {
-    .hp-prest__hero { min-height: 72svh; }
-    .hp-duo { grid-template-columns: 1fr 1fr; padding-top: 48px; gap: 10px; }
-    .hp-post__ph { aspect-ratio: 1/1; }
-    .hp-post__txt { left: 12px; right: 12px; bottom: 12px; }
-    .hp-post__t { font-size: 4.2vw; }
-    .hp-post__go { width: 28px; height: 28px; top: 10px; right: 10px; bottom: auto; }
-    .hp-tesla__in { grid-template-columns: 1fr; }
-    .hp-tesla__img { min-height: 0; aspect-ratio: 16/10; }
-  }
-
-  /* ---------- GARDIENNAGE ---------- */
-  .hp-stor { background: var(--cream); }
-  .hp-stor__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
-  .hp-stor__text { grid-column: 1 / span 6; }
-  .hp-stor__media { grid-column: 7 / span 6; position: relative; padding-bottom: 18%; }
-  .hp-stor__a { aspect-ratio: 4/3; }
-  .hp-stor__a img { height: 100%; }
-  .hp-stor__b { position: absolute !important; width: 46%; aspect-ratio: 4/3; left: -12%; bottom: 0; border: 8px solid var(--cream); border-radius: calc(var(--r) + 8px); }
-  .hp-stor__p { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.55; max-width: 44ch; margin: 28px 0 0; }
-  .hp-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
-  .hp-figs > div { padding-top: 18px; display: flex; flex-direction: column; gap: 4px; }
-  .hp-figs dt { order: 2; font-weight: 650; font-size: .88rem; letter-spacing: 0; text-transform: none; color: rgba(24,25,27,.55); }
-  .hp-figs dd { order: 1; margin: 0; font-size: clamp(2.2rem, 4.2vw, 4.4rem); font-variant-numeric: tabular-nums; }
-  .hp-figs > div:last-child dd { color: var(--red); }
-  .hp-figs > div > span { order: 3; font-size: .82rem; color: rgba(24,25,27,.62); }
-  @media (max-width: 900px) {
-    .hp-stor__text, .hp-stor__media { grid-column: 1 / -1; }
-    .hp-stor__media { margin-top: 32px; padding-bottom: 26%; }
-    .hp-stor__b { left: auto; right: -6px; width: 52%; }
-    .hp-figs dd { font-size: clamp(1.6rem, 7.6vw, 2.4rem); }
-  }
-
-  /* ---------- LAVAGE ---------- */
-  .hp-wash__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); align-items: center; }
-  .hp-wash__media { grid-column: 1 / span 5; position: relative; padding-right: 14%; }
-  .hp-wash__small { position: absolute !important; right: 0; bottom: -10%; width: 40%; border: 8px solid var(--coal); border-radius: calc(var(--r) + 8px); }
-  .hp-wash__text { grid-column: 7 / span 6; }
-  .hp-wash__p { color: var(--fg-dim); font-size: 1.08rem; line-height: 1.55; max-width: 42ch; margin: 28px 0 24px; }
-  @media (max-width: 900px) {
-    .hp-wash__media, .hp-wash__text { grid-column: 1 / -1; }
-    .hp-wash__text { margin-top: 56px; }
-  }
-
-  /* ---------- CONTACT ---------- */
-  .hp-contact { background: var(--cream); }
-  .hp-contact__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); align-items: end; }
-  .hp-contact__addr { color: rgba(24,25,27,.7); font-size: 1.08rem; line-height: 1.6; margin: 24px 0 8px; }
-  .hp-contact__addr a { color: var(--ink); }
-  .hp-contact__phone { margin: 0 0 28px; }
-  .hp-contact__phone a { text-decoration: none; font-size: clamp(2rem, 5vw, 5.2rem); color: var(--red); white-space: nowrap; transition: color .3s; }
-  .hp-contact__phone a:hover { color: var(--ink); }
-  .hp-contact__hours .hours th, .hp-contact__hours .hours td { border-color: var(--line); }
-  @media (max-width: 900px) { .hp-contact__grid { grid-template-columns: 1fr; } }
-
-  /* ---------- GRAPHISME ---------- */
-  .badge { position: absolute; z-index: 6; right: calc(var(--m) + 1vw); width: 132px; height: 132px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; text-decoration: none; transition: transform .6s var(--ease); }
-  .badge:hover { transform: scale(1.08); }
-  .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: rot 16s linear infinite; }
-  .badge text { font-family: var(--f-sans); font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: #fff; }
-  .badge__arr { font-size: 1.8rem; font-weight: 700; line-height: 1; }
-  @keyframes rot { to { transform: rotate(360deg); } }
-
-  section[data-scrub] { overflow: clip; position: relative; }
-  .rim { position: absolute; z-index: 0; right: -9vw; top: clamp(20px, 4vw, 60px); width: clamp(260px, 34vw, 520px); height: auto; pointer-events: none; overflow: visible;
-    transform: rotate(calc(var(--p, .5) * 220deg)); }
-  .rim circle, .rim path { fill: none; stroke: rgba(24,25,27,.16); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
-  .bg-ink .rim circle, .bg-ink .rim path { stroke: rgba(242,239,233,.18); }
-  .rim .rim__tyre { stroke-width: 1; stroke-dasharray: 2 5; }
-  .rim .rim__thin { opacity: .6; }
-  .rim .rim__bolt { fill: currentColor; stroke: none; opacity: .15; }
-  .rim .rim__cal { stroke: var(--red) !important; stroke-width: 3; stroke-linecap: round; opacity: .7; }
-  .hp-serv .rim { right: auto; left: -9vw; top: auto; bottom: 2vw; }
-  @media (max-width: 900px) { .rim { width: 62vw; right: -24vw; top: 10px; } .hp-serv .rim { left: -24vw; } }
-  .hp-about > .wrap, .hp-serv > .wrap, .hp-stor > .wrap, .hp-wash > .wrap, .hp-contact > .wrap { position: relative; z-index: 1; }
-
-
-  .hp-word { position: relative; padding-block: clamp(40px, 6vw, 90px); text-align: center; }
-  .hp-word__src { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-  .hp-word__t { margin: 0; font-family: var(--f-sans); font-stretch: 112%; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 18vw; line-height: .9; letter-spacing: -.04em;
-    color: var(--red); background-size: 130% auto; background-position: 50% calc(30% + var(--p, .5) * 40%); -webkit-background-clip: text; background-clip: text;
-    transform: scale(calc(.86 + var(--p, .5) * .2)); }
-  .hp-word__t.has-img { color: transparent; }
-  .hp-word__sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: clamp(16px, 2vw, 28px) 0 0; font-weight: 650; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--fg-dim); }
-  .hp-word__sub span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: middle; }
-  @media (max-width: 900px) { .hp-word__t { font-size: 19vw; background-size: 260% auto; background-position: 85% 40%; } }
-
-  .hp-word__t { color: var(--cream) !important; background: none !important; transform: none; }
-</style>
